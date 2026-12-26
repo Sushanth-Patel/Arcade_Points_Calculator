@@ -248,6 +248,7 @@ export function App() {
       ...parsed,
       profileName: 'Pasted Profile',
       memberSince: null,
+      league: null,
       avatarUrl: null,
       normalizedUrl: state.profileUrl,
       sourceLabel: 'Manual Paste',
@@ -384,40 +385,45 @@ export function App() {
               externalStatus={refetchStatus}
             />
 
-            {activeProfile && (
+            {activeProfile ? (
               <ProfileViewCard
                 profile={activeProfile}
+                state={state}
                 score={score}
                 savedProfiles={savedProfiles}
+                onChangeState={updateState}
                 onSelectSaved={handleSelectSavedProfile}
+                onOpenTiers={() => setActiveTab('tiers')}
                 onDismiss={() => setActiveProfile(null)}
               />
+            ) : (
+              <>
+                <Scoreboard
+                  state={state}
+                  score={score}
+                  season={state.season}
+                  onReset={handleReset}
+                  onNavigateTiers={() => setActiveTab('tiers')}
+                />
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <div className="lg:col-span-7">
+                    <CalculatorControls
+                      state={state}
+                      score={score}
+                      onChange={updateState}
+                    />
+                  </div>
+                  <div className="lg:col-span-5">
+                    <FacilitatorPanel
+                      state={state}
+                      score={score}
+                      onChange={updateState}
+                    />
+                  </div>
+                </div>
+              </>
             )}
-
-            <Scoreboard
-              state={state}
-              score={score}
-              season={state.season}
-              onReset={handleReset}
-              onNavigateTiers={() => setActiveTab('tiers')}
-            />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div className="lg:col-span-7">
-                <CalculatorControls
-                  state={state}
-                  score={score}
-                  onChange={updateState}
-                />
-              </div>
-              <div className="lg:col-span-5">
-                <FacilitatorPanel
-                  state={state}
-                  score={score}
-                  onChange={updateState}
-                />
-              </div>
-            </div>
 
             <GoalPlanner
               state={state}

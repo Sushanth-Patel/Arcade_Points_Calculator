@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   updatesCount = 0,
 }) => {
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 backdrop-blur-[2px]">
+    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
       <div className="mx-auto max-w-7xl nb-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-[#FFFDF7]">
         {/* Brand with hand-drawn kawaii doodle mascot */}
         <button

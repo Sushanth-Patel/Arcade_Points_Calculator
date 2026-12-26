@@ -31,19 +31,37 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(30, 27, 24, 0.11) 1.35px, transparent 1.35px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
-  background-color: var(--bg-cream);
-  background-image:
-    radial-gradient(rgba(30, 27, 24, 0.13) 1.4px, transparent 1.4px);
-  background-size: 24px 24px;
+  background: transparent;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Ticket-style summary cards matching the reference profile dashboard */
+.nb-ticket {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  position: relative;
+  filter: drop-shadow(4px 4px 0px var(--ink));
+  -webkit-mask-image:
+    radial-gradient(circle 10px at 0% 50%, transparent 9.5px, #000 10.5px),
+    radial-gradient(circle 10px at 100% 50%, transparent 9.5px, #000 10.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 10px at 0% 50%, transparent 9.5px, #000 10.5px),
+    radial-gradient(circle 10px at 100% 50%, transparent 9.5px, #000 10.5px);
+  mask-composite: intersect;
 }
 
 .font-display {

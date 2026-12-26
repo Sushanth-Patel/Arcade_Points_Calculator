@@ -3,6 +3,7 @@ import { parseProfileText, type ParsedProfileResult } from './calculator';
 export interface LiveFetchResult extends ParsedProfileResult {
   profileName: string;
   memberSince: string | null;
+  league: string | null;
   normalizedUrl: string;
   sourceLabel: string;
   avatarUrl: string | null;
@@ -35,13 +36,17 @@ export function normalizePublicProfileUrl(rawUrl: string): string | null {
 function extractMetadataFromText(content: string): {
   profileName: string;
   memberSince: string | null;
+  league: string | null;
   avatarUrl: string | null;
   badgeText: string;
 } {
   let profileName = 'Google Skills Learner';
   let memberSince: string | null = null;
+  let league: string | null = null;
   let avatarUrl: string | null = null;
   let badgeText = content;
+
+  const leagueRegex = /\b(Bronze|Silver|Gold|Diamond|Platinum|Emerald)\s+League\b/i;
 
   // Handle HTML responses (from custom Worker or direct HTML proxy)
   if (/<html[\s\S]*>|<!doctype/i.test(content) || /class="[^"]*profile-badge/i.test(content)) {
@@ -57,6 +62,9 @@ function extractMetadataFromText(content: string): {
       }
       const memberMatch = doc.body.textContent?.match(/Member since\s+(\d{4})/i);
       if (memberMatch) memberSince = memberMatch[1];
+
+      const leagueMatch = doc.body.textContent?.match(leagueRegex);
+      if (leagueMatch) league = `${leagueMatch[1]} League`;
 
       const avatarImg = doc.querySelector<HTMLImageElement>(
         '.profile-avatar img, ql-avatar img, img[alt*="avatar" i], img[src*="googleusercontent.com"]'
@@ -90,6 +98,9 @@ function extractMetadataFromText(content: string): {
 
     const memberMatch = content.match(/Member since\s+(\d{4})/i);
     if (memberMatch) memberSince = memberMatch[1];
+
+    const leagueMatch = content.match(leagueRegex);
+    if (leagueMatch) league = `${leagueMatch[1]} League`;
 
     const imgMatch = content.match(/!\[[^\]]*\]\((https:\/\/lh3\.googleusercontent\.com\/[^)]+)\)/i);
     if (imgMatch?.[1]) avatarUrl = imgMatch[1];
@@ -151,7 +162,7 @@ function extractMetadataFromText(content: string): {
     }
   }
 
-  return { profileName, memberSince, avatarUrl, badgeText };
+  return { profileName, memberSince, league, avatarUrl, badgeText };
 }
 
 async function fetchWithTimeout(url: string, timeoutMs: number): Promise<string> {
@@ -234,6 +245,7 @@ export async function fetchPublicProfile(
           ...parsed,
           profileName: meta.profileName,
           memberSince: meta.memberSince,
+          league: meta.league,
           avatarUrl: meta.avatarUrl,
           normalizedUrl,
           sourceLabel: route.label,
@@ -248,6 +260,7 @@ export async function fetchPublicProfile(
         ...parsed,
         profileName: meta.profileName,
         memberSince: meta.memberSince,
+        league: meta.league,
         avatarUrl: meta.avatarUrl,
         normalizedUrl,
         sourceLabel: route.label,
