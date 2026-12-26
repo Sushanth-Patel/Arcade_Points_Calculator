@@ -59,7 +59,7 @@ export default {
     const upstream = await fetch(targetUrl.toString(), {
       redirect: 'follow',
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; ArcadePop-PublicProfileReader/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; ArcadePointsCalculator-ProfileReader/1.0)',
         Accept: 'text/html',
       },
     });

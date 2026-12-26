@@ -10,7 +10,7 @@ const SITEMAP_FILE = path.join(ROOT, 'public', 'sitemap.xml');
 const DISCOURSE_BASE = 'https://discuss.google.dev';
 const ARCADE_CATEGORY_ID = 172;
 const CATEGORY_JSON_URL = `${DISCOURSE_BASE}/c/${ARCADE_CATEGORY_ID}.json?order=created`;
-const USER_AGENT = 'ArcadePop-OfficialSync/1.0 (+https://sushanth-patel.github.io/arcade-points-calculator/)';
+const USER_AGENT = 'ArcadePointsCalculator-OfficialSync/1.0 (+https://sushanth-patel.github.io/arcade-points-calculator/)';
 
 const SITE_CHECKS = [
   { id: 'forum', label: 'Google Skills Arcade Forum', url: `${DISCOURSE_BASE}/c/${ARCADE_CATEGORY_ID}` },

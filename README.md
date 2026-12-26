@@ -1,4 +1,4 @@
-# ArcadePop — Google Skills Arcade Points Calculator
+# Arcade Points Calculator
 
 A clean, Soft Neobrutalist web app for calculating **Google Skills Arcade 2026** points, tracking official swag tiers & caps, monitoring Facilitator Program milestones, and planning your path to Legend.
 

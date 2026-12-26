@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, Globe, Link2, Calculator, Clock, Award, ExternalLink } from 'lucide-react';
-import { FACILITATOR_MILESTONES, FAQ_ITEMS, OFFICIAL_LINKS } from '../data/arcadeData';
+import { ChevronDown, Globe, Link2, Calculator, Clock, Award } from 'lucide-react';
+import { FACILITATOR_MILESTONES, FAQ_ITEMS } from '../data/arcadeData';
 
 export const GuideFaqView: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -33,14 +33,14 @@ export const GuideFaqView: React.FC = () => {
           {
             step: '02',
             title: 'Paste Public Profile URL',
-            text: 'Copy your skills.google/public_profiles/... or cloudskillsboost.google/public_profiles/... URL into ArcadePop.',
+            text: 'Copy your skills.google/public_profiles/... or cloudskillsboost.google/public_profiles/... URL into the calculator.',
             bg: '#FFD6DE',
             icon: <Link2 size={20} strokeWidth={2.5} />,
           },
           {
             step: '03',
             title: 'Auto-Count & Plan Swag',
-            text: 'ArcadePop fetches your earned badges, removes duplicates, tracks Facilitator milestones, and charts your path to Legend.',
+            text: 'Earned badges, duplicates, Facilitator milestones, and your full profile view load automatically.',
             bg: '#C9FBE4',
             icon: <Calculator size={20} strokeWidth={2.5} />,
           },
@@ -136,32 +136,6 @@ export const GuideFaqView: React.FC = () => {
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-
-      {/* Official Google Sources Card */}
-      <div className="nb-card p-5 bg-[#CFEAFF] flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="font-display text-lg font-extrabold text-[#1E1B18]">
-            Official Google Sources Used
-          </h2>
-          <p className="text-xs font-semibold text-[#4A443D] mt-0.5">
-            All point rules, tier caps, Facilitator milestones, and swag names come directly from Google.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {OFFICIAL_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nb-btn-sm px-3 py-1.5 bg-white text-xs text-[#1E1B18]"
-            >
-              {link.label}
-              <ExternalLink size={12} strokeWidth={2.75} />
-            </a>
-          ))}
         </div>
       </div>
 

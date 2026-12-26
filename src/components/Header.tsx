@@ -1,16 +1,12 @@
 import React from 'react';
-import { Calculator, Gift, BookOpen, HelpCircle, Sparkles, Radio } from 'lucide-react';
-import { ArcadeLogoMark } from './GeometricFigures';
-import type { SeasonId } from '../data/arcadeData';
+import { Calculator, Gift, BookOpen, HelpCircle, Radio } from 'lucide-react';
+import { ArcadeLogoMark, KawaiiStarSticker } from './GeometricFigures';
 
 export type ActiveTab = 'calculator' | 'tiers' | 'updates' | 'syllabus' | 'guide';
 
 interface HeaderProps {
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
-  season: SeasonId;
-  onSeasonChange: (season: SeasonId) => void;
-  totalPoints: number;
   updatesCount?: number;
 }
 
@@ -25,37 +21,28 @@ const NAV_ITEMS: { id: ActiveTab; label: string; icon: React.ReactNode; color: s
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   onTabChange,
-  season,
-  onSeasonChange,
-  totalPoints,
   updatesCount = 0,
 }) => {
   return (
     <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl nb-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-[#FFFDF7]">
-        {/* Brand */}
+        {/* Brand with hand-drawn kawaii doodle mascot */}
         <button
           type="button"
           onClick={() => onTabChange('calculator')}
           className="flex items-center gap-2.5 cursor-pointer group focus:outline-none"
         >
           <ArcadeLogoMark
-            size={42}
+            size={44}
             className="transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
           />
           <div className="text-left leading-tight">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display text-xl font-extrabold tracking-tight text-[#1E1B18]">
-                ArcadePop
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-extrabold uppercase bg-[#FFE066] border-2 border-[#1E1B18] rounded-full -rotate-2">
-                <Sparkles size={10} strokeWidth={3} />
-                {season}
-              </span>
-            </div>
-            <p className="text-[11px] font-semibold text-[#70685E]">
-              Google Skills Arcade Points Calc
-            </p>
+            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#1E1B18] block">
+              Arcade Points Calculator
+            </span>
+            <span className="text-[11px] font-semibold text-[#70685E]">
+              Google Skills Arcade Tracker
+            </span>
           </div>
         </button>
 
@@ -83,30 +70,9 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Season Switcher + Mini Score Chip */}
-        <div className="hidden md:flex items-center gap-2">
-          <div
-            className="flex items-center p-1 bg-[#FFF6E0] border-2 border-[#1E1B18] rounded-full shadow-[2.5px_2.5px_0px_#1E1B18]"
-            role="group"
-            aria-label="Season switcher"
-          >
-            {(['2026', '2025'] as SeasonId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onSeasonChange(id)}
-                className={`px-2.5 py-1 text-xs font-extrabold rounded-full transition-colors cursor-pointer ${
-                  season === id ? 'bg-[#1E1B18] text-[#FFE066]' : 'text-[#4A443D] hover:text-[#1E1B18]'
-                }`}
-              >
-                {id}
-              </button>
-            ))}
-          </div>
-
-          <div className="nb-pill px-3 py-1.5 bg-[#CFEAFF] text-xs font-mono-num font-extrabold">
-            {totalPoints} PTS
-          </div>
+        {/* Cute doodle sticker accent on desktop */}
+        <div className="hidden lg:flex items-center pr-1" aria-hidden="true">
+          <KawaiiStarSticker color="#FFE066" size={34} className="rotate-6" />
         </div>
       </div>
     </header>

@@ -5,6 +5,7 @@ interface IconProps {
   size?: number;
 }
 
+/** Kawaii hand-drawn filled-outline doodle arcade bot logo */
 export const ArcadeLogoMark: React.FC<IconProps> = ({ className = '', size = 44 }) => (
   <svg
     width={size}
@@ -15,15 +16,77 @@ export const ArcadeLogoMark: React.FC<IconProps> = ({ className = '', size = 44 
     className={className}
     aria-hidden="true"
   >
-    <rect x="7" y="7" width="52" height="52" rx="16" fill="#1E1B18" />
-    <rect x="4" y="4" width="52" height="52" rx="16" fill="#FFE066" stroke="#1E1B18" strokeWidth="3.5" />
-    <rect x="14" y="16" width="32" height="20" rx="8" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="3" />
-    <circle cx="24" cy="26" r="3" fill="#1E1B18" />
-    <circle cx="36" cy="26" r="3" fill="#1E1B18" />
-    <path d="M26 30.5c2 2 6 2 8 0" stroke="#1E1B18" strokeWidth="2.8" strokeLinecap="round" />
-    <circle cx="20" cy="45" r="4.5" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.5" />
-    <circle cx="31" cy="45" r="4.5" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="2.5" />
-    <rect x="39" y="41" width="9" height="8" rx="4" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="2.5" />
+    {/* Offset doodle shadow */}
+    <rect x="8" y="10" width="50" height="46" rx="18" fill="#1E1B18" />
+    {/* Soft body */}
+    <path
+      d="M19 8 C30 6.5, 42 7, 47 9 C54 12, 56 22, 55 34 C54 45, 51 52, 43 53 C32 54.5, 20 54, 15 51 C7 48, 5 38, 6 26 C7 14, 11 9.5, 19 8 Z"
+      fill="#FFE066"
+      stroke="#1E1B18"
+      strokeWidth="3.2"
+      strokeLinejoin="round"
+    />
+    {/* Little bunny/antenna ears */}
+    <path d="M22 8 C21 2.5, 26 2.5, 27 7.5" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M38 7.5 C39 2.5, 44 2.5, 43 8.5" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Kawaii screen face */}
+    <rect x="14" y="16" width="33" height="20" rx="9" fill="#CFEAFF" stroke="#1E1B18" strokeWidth="2.8" />
+    {/* Cute glossy eyes */}
+    <circle cx="24" cy="25.5" r="3" fill="#1E1B18" />
+    <circle cx="23" cy="24.3" r="1" fill="#FFFFFF" />
+    <circle cx="37" cy="25.5" r="3" fill="#1E1B18" />
+    <circle cx="36" cy="24.3" r="1" fill="#FFFFFF" />
+    {/* Rosy blush cheeks */}
+    <ellipse cx="19.5" cy="29.5" rx="2.8" ry="1.6" fill="#FF8DA1" opacity="0.85" />
+    <ellipse cx="41.5" cy="29.5" rx="2.8" ry="1.6" fill="#FF8DA1" opacity="0.85" />
+    {/* Tiny happy cat smile */}
+    <path d="M27.5 29.2 Q30.5 32.5 33.5 29.2" stroke="#1E1B18" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    {/* Doodle buttons */}
+    <circle cx="21" cy="44" r="4.2" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.5" />
+    <circle cx="32" cy="44" r="4.2" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="2.5" />
+    <path d="M40.5 40.5 L45 43.5 L40.5 47 Z" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="2.3" strokeLinejoin="round" />
+    {/* Tiny hand-drawn twinkle */}
+    <path d="M55 8 L56.5 11.5 L60 13 L56.5 14.5 L55 18 L53.5 14.5 L50 13 L53.5 11.5 Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="1.8" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Kawaii smiling cloud doodle sticker */
+export const KawaiiCloudSticker: React.FC<IconProps> = ({ size = 48, className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 72 56" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M19 46 C10 46, 5 40, 6 33 C7 27, 12 24, 17 24 C18 15, 25 9, 34 10 C41 11, 46 15, 48 21 C53 19, 60 22, 62 28 C66 31, 66 39, 61 43 C58 46, 54 46, 48 46 Z"
+      fill="#CFEAFF"
+      stroke="#1E1B18"
+      strokeWidth="3.2"
+      strokeLinejoin="round"
+    />
+    <circle cx="28" cy="31" r="2.6" fill="#1E1B18" />
+    <circle cx="43" cy="31" r="2.6" fill="#1E1B18" />
+    <ellipse cx="23" cy="35" rx="3" ry="1.8" fill="#FF8DA1" />
+    <ellipse cx="48" cy="35" rx="3" ry="1.8" fill="#FF8DA1" />
+    <path d="M32 34.5 Q35.5 38 39 34.5" stroke="#1E1B18" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+  </svg>
+);
+
+/** Kawaii doodle sparkle star sticker */
+export const KawaiiStarSticker: React.FC<{ color?: string; size?: number; className?: string }> = ({
+  color = '#FFE066',
+  size = 42,
+  className = '',
+}) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M32 5 C35 12, 38 18, 40 20 C42 22, 50 22, 57 24 C53 31, 48 35, 47 38 C46 41, 49 49, 49 56 C41 53, 35 49, 32 49 C29 49, 23 53, 15 56 C15 49, 18 41, 17 38 C16 35, 11 31, 7 24 C14 22, 22 22, 24 20 C26 18, 29 12, 32 5 Z"
+      fill={color}
+      stroke="#1E1B18"
+      strokeWidth="3.2"
+      strokeLinejoin="round"
+    />
+    <circle cx="26.5" cy="31.5" r="2.3" fill="#1E1B18" />
+    <circle cx="37.5" cy="31.5" r="2.3" fill="#1E1B18" />
+    <ellipse cx="22.5" cy="35" rx="2.4" ry="1.4" fill="#FF8DA1" />
+    <ellipse cx="41.5" cy="35" rx="2.4" ry="1.4" fill="#FF8DA1" />
+    <path d="M29.5 34.5 Q32 37.2 34.5 34.5" stroke="#1E1B18" strokeWidth="2.2" strokeLinecap="round" fill="none" />
   </svg>
 );
 
@@ -36,7 +99,7 @@ export const StarburstFigure: React.FC<{ color?: string; size?: number; classNam
   <div className={`relative inline-flex items-center justify-center ${className}`} style={{ width: size, height: size }}>
     <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[3px_3px_0px_#1E1B18]" aria-hidden="true">
       <path
-        d="M50 4 L61 18 L79 14 L81 32 L96 42 L86 58 L92 75 L74 80 L67 96 L50 86 L33 96 L26 80 L8 75 L14 58 L4 42 L19 32 L21 14 L39 18 Z"
+        d="M50 5 L60 19 L78 15 L80 33 L95 42 L85 58 L91 75 L73 79 L66 95 L50 85 L34 95 L27 79 L9 75 L15 58 L5 42 L20 33 L22 15 L40 19 Z"
         fill={color}
         stroke="#1E1B18"
         strokeWidth="4.5"
@@ -47,60 +110,81 @@ export const StarburstFigure: React.FC<{ color?: string; size?: number; classNam
   </div>
 );
 
+/** Kawaii doodle gamepad sticker */
 export const GamepadSticker: React.FC<IconProps> = ({ size = 44, className = '' }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-    <rect x="6" y="16" width="52" height="34" rx="16" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="3.5" />
-    <path d="M21 26v14M14 33h14" stroke="#1E1B18" strokeWidth="4" strokeLinecap="round" />
-    <circle cx="42" cy="29" r="3.5" fill="#FFE066" stroke="#1E1B18" strokeWidth="2.5" />
-    <circle cx="48" cy="36" r="3.5" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.5" />
+    <path
+      d="M19 17 H45 C54 17, 59 24, 58 36 C57 45, 51 50, 44 49 C39 48, 37 44, 32 44 C27 44, 25 48, 20 49 C13 50, 7 45, 6 36 C5 24, 10 17, 19 17 Z"
+      fill="#7AC4FF"
+      stroke="#1E1B18"
+      strokeWidth="3.3"
+      strokeLinejoin="round"
+    />
+    <path d="M20 26 v12 M14 32 h12" stroke="#1E1B18" strokeWidth="3.8" strokeLinecap="round" />
+    <circle cx="42" cy="27.5" r="3.4" fill="#FFE066" stroke="#1E1B18" strokeWidth="2.4" />
+    <circle cx="47.5" cy="34.5" r="3.4" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.4" />
+    <path d="M30 28 Q32 30.5 34 28" stroke="#1E1B18" strokeWidth="2.2" strokeLinecap="round" fill="none" />
   </svg>
 );
 
+/** Kawaii doodle trivia speech bubble */
 export const TriviaSticker: React.FC<IconProps> = ({ size = 44, className = '' }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
     <path
-      d="M12 16C12 11.5817 15.5817 8 20 8H44C48.4183 8 52 11.5817 52 16V38C52 42.4183 48.4183 46 44 46H28L16 56V46H20C15.5817 46 12 42.4183 12 38V16Z"
+      d="M12 18 C12 11, 17 8, 24 8 H42 C50 8, 54 12, 54 19 V36 C54 43, 49 46, 42 46 H28 L16 55 V46 C13 44, 12 40, 12 36 Z"
       fill="#FF8DA1"
       stroke="#1E1B18"
-      strokeWidth="3.5"
+      strokeWidth="3.3"
       strokeLinejoin="round"
     />
     <path
-      d="M27 22C27 19.2 29.3 17 32.2 17C35.2 17 37.5 19.1 37.5 21.8C37.5 24.4 35.5 25.5 33.4 26.7C32.3 27.3 32 28.1 32 29.8"
+      d="M27.5 21 C27.5 18, 30 16, 33 16 C36 16, 38.5 18.2, 38.5 21 C38.5 23.8, 36.2 25, 34.2 26.2 C33 27, 33 27.8, 33 29.8"
       stroke="#1E1B18"
-      strokeWidth="3.8"
+      strokeWidth="3.6"
       strokeLinecap="round"
     />
-    <circle cx="32" cy="36.5" r="2.6" fill="#1E1B18" />
+    <circle cx="33" cy="36" r="2.6" fill="#1E1B18" />
+    <ellipse cx="21" cy="32" rx="2.4" ry="1.4" fill="#FFE066" opacity="0.9" />
+    <ellipse cx="45" cy="32" rx="2.4" ry="1.4" fill="#FFE066" opacity="0.9" />
   </svg>
 );
 
+/** Kawaii doodle skill hexagon badge */
 export const SkillBadgeSticker: React.FC<IconProps> = ({ size = 44, className = '' }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
     <path
-      d="M32 6L54 18V40L32 58L10 40V18L32 6Z"
+      d="M32 6 L53 18 C55 19.2, 56 21, 56 23 V41 C56 43, 55 44.8, 53 46 L32 58 L11 46 C9 44.8, 8 43, 8 41 V23 C8 21, 9 19.2, 11 18 Z"
       fill="#6EE7B7"
       stroke="#1E1B18"
-      strokeWidth="3.5"
+      strokeWidth="3.3"
       strokeLinejoin="round"
     />
     <path
-      d="M32 18L35.8 26.1L44.6 27.2L38.1 33.3L39.8 42L32 37.7L24.2 42L25.9 33.3L19.4 27.2L28.2 26.1L32 18Z"
+      d="M32 18 L35.8 25.8 L44.3 27 L38.1 33 L39.6 41.5 L32 37.3 L24.4 41.5 L25.9 33 L19.7 27 L28.2 25.8 Z"
       fill="#FFE066"
       stroke="#1E1B18"
       strokeWidth="2.8"
       strokeLinejoin="round"
     />
+    <circle cx="29.5" cy="30.5" r="1.4" fill="#1E1B18" />
+    <circle cx="34.5" cy="30.5" r="1.4" fill="#1E1B18" />
   </svg>
 );
 
+/** Kawaii doodle happy trophy */
 export const TrophySticker: React.FC<IconProps> = ({ size = 44, className = '' }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-    <path d="M18 14H46V28C46 36.2843 39.732 43 32 43C24.268 43 18 36.2843 18 28V14Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="3.5" />
-    <path d="M18 19H10C10 27 13 31 18 31" stroke="#1E1B18" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M46 19H54C54 27 51 31 46 31" stroke="#1E1B18" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-    <rect x="28" y="43" width="8" height="8" fill="#FDBA74" stroke="#1E1B18" strokeWidth="3" />
-    <rect x="20" y="51" width="24" height="7" rx="3.5" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="3" />
+    <path d="M18 13 H46 V28 C46 36.2, 39.7 42.5, 32 42.5 C24.3 42.5, 18 36.2, 18 28 Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="3.3" strokeLinejoin="round" />
+    <path d="M18 18 H10 C10 26.5, 13 30.5, 18 30.5" stroke="#1E1B18" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M46 18 H54 C54 26.5, 51 30.5, 46 30.5" stroke="#1E1B18" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Cute smiling trophy face */}
+    <circle cx="27" cy="25.5" r="2.1" fill="#1E1B18" />
+    <circle cx="37" cy="25.5" r="2.1" fill="#1E1B18" />
+    <ellipse cx="23.5" cy="28.5" rx="2.2" ry="1.3" fill="#FF8DA1" />
+    <ellipse cx="40.5" cy="28.5" rx="2.2" ry="1.3" fill="#FF8DA1" />
+    <path d="M29.5 29 Q32 32 34.5 29" stroke="#1E1B18" strokeWidth="2.1" strokeLinecap="round" fill="none" />
+    <rect x="28" y="42.5" width="8" height="8" fill="#FDBA74" stroke="#1E1B18" strokeWidth="3" />
+    <rect x="19" y="50" width="26" height="8" rx="4" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="3" />
   </svg>
 );
 
@@ -108,119 +192,67 @@ export const SwagIllustration: React.FC<{ tier: string; className?: string }> = 
   if (tier === 'legend') {
     return (
       <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
-        {/* Backpack figure */}
         <rect x="34" y="18" width="52" height="62" rx="18" fill="#FFE066" stroke="#1E1B18" strokeWidth="4" />
         <path d="M48 18C48 10 72 10 72 18" stroke="#1E1B18" strokeWidth="4" strokeLinecap="round" />
         <rect x="44" y="46" width="32" height="24" rx="8" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="3.5" />
         <path d="M46 56H74" stroke="#1E1B18" strokeWidth="3" strokeLinecap="round" />
         <circle cx="96" cy="24" r="10" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="3" />
-        <path d="M20 34L23 41L30 44L23 47L20 54L17 47L10 44L17 41L20 34Z" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="2.5" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (tier === 'champion') {
-    return (
-      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
-        {/* Hoodie figure */}
-        <path d="M40 24L22 36L28 54L38 48V78H82V48L92 54L98 36L80 24L60 32L40 24Z" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="4" strokeLinejoin="round" />
-        <path d="M44 24C44 12 76 12 76 24" fill="#FFE066" stroke="#1E1B18" strokeWidth="4" />
-        <path d="M48 60H72V70H48V60Z" fill="#CFEAFF" stroke="#1E1B18" strokeWidth="3" />
-        <circle cx="22" cy="18" r="6" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.5" />
-        <rect x="92" y="64" width="14" height="14" rx="4" transform="rotate(15 92 64)" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="2.5" />
-      </svg>
-    );
-  }
-  if (tier === 'ranger') {
-    return (
-      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
-        {/* Graphic Tee */}
-        <path d="M38 20L18 34L28 48L38 42V78H82V42L92 48L102 34L82 20H72C72 26 48 26 48 20H38Z" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="4" strokeLinejoin="round" />
-        <circle cx="60" cy="49" r="11" fill="#FFE066" stroke="#1E1B18" strokeWidth="3" />
-        <path d="M55 49L59 53L66 45" stroke="#1E1B18" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="96" cy="20" r="6" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="2.5" />
-      </svg>
-    );
-  }
-  if (tier === 'trooper') {
-    return (
-      <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
-        {/* Insulated bottle + Mug */}
-        <rect x="34" y="26" width="24" height="54" rx="10" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="4" />
-        <rect x="39" y="16" width="14" height="10" rx="4" fill="#FFE066" stroke="#1E1B18" strokeWidth="3.5" />
-        <rect x="64" y="42" width="28" height="36" rx="8" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="4" />
-        <path d="M92 50H98C103 50 103 68 98 68H92" stroke="#1E1B18" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M22 24L25 30L31 33L25 36L22 42L19 36L13 33L19 30L22 24Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="2.2" strokeLinejoin="round" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 120 96" className={className} fill="none" aria-hidden="true">
-      {/* Sticker Pack & Pen */}
-      <rect x="30" y="26" width="46" height="46" rx="12" transform="rotate(-8 30 26)" fill="#FDBA74" stroke="#1E1B18" strokeWidth="4" />
+      <rect x="30" y="26" width="46" height="46" rx="14" transform="rotate(-7 30 26)" fill="#FDBA74" stroke="#1E1B18" strokeWidth="4" />
       <circle cx="72" cy="54" r="18" fill="#CFEAFF" stroke="#1E1B18" strokeWidth="4" />
-      <path d="M46 42L50 50L58 51L52 56L54 64L46 60L38 64L40 56L34 51L42 50L46 42Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx="67" cy="52" r="2.2" fill="#1E1B18" />
+      <circle cx="77" cy="52" r="2.2" fill="#1E1B18" />
+      <path d="M69 57 Q72 60 75 57" stroke="#1E1B18" strokeWidth="2.4" strokeLinecap="round" fill="none" />
     </svg>
   );
 };
 
+/** Ambient hand-drawn kawaii doodle stickers floating softly around the canvas */
 export const FloatingBgFigures: React.FC = () => (
   <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
-    {/* Top-left chunky cloud diamond */}
-    <svg
-      width="92"
-      height="92"
-      viewBox="0 0 100 100"
-      className="absolute -left-5 top-28 opacity-75 animate-float-slow"
-      style={{ '--base-rot': '-12deg' } as React.CSSProperties}
+    <div
+      className="absolute -left-2 top-32 opacity-80 animate-float-slow"
+      style={{ '--base-rot': '-10deg' } as React.CSSProperties}
     >
-      <rect x="18" y="18" width="64" height="64" rx="20" fill="#CFEAFF" stroke="#1E1B18" strokeWidth="4" />
-      <circle cx="50" cy="50" r="14" fill="#FFE066" stroke="#1E1B18" strokeWidth="3.5" />
-    </svg>
+      <KawaiiCloudSticker size={88} />
+    </div>
 
-    {/* Top-right starburst */}
-    <svg
-      width="86"
-      height="86"
-      viewBox="0 0 100 100"
-      className="absolute right-4 top-24 hidden lg:block opacity-85 animate-float-reverse"
+    <div
+      className="absolute right-5 top-28 hidden lg:block opacity-90 animate-float-reverse"
       style={{ '--base-rot': '10deg' } as React.CSSProperties}
     >
-      <path
-        d="M50 6 L60 24 L80 20 L78 40 L94 52 L76 62 L78 82 L58 76 L46 92 L38 74 L18 76 L24 56 L8 44 L26 36 L26 16 L44 24 Z"
-        fill="#FFD6DE"
-        stroke="#1E1B18"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <KawaiiStarSticker color="#FFD6DE" size={66} />
+    </div>
 
-    {/* Mid-left pill zigzag */}
+    {/* Little doodle heart */}
     <svg
-      width="74"
-      height="74"
-      viewBox="0 0 100 100"
-      className="absolute left-3 top-[58%] hidden xl:block opacity-80 animate-float-reverse"
+      width="56"
+      height="56"
+      viewBox="0 0 64 64"
+      className="absolute left-5 top-[58%] hidden xl:block opacity-85 animate-float-reverse"
       style={{ '--base-rot': '8deg' } as React.CSSProperties}
     >
-      <circle cx="50" cy="50" r="36" fill="#C9FBE4" stroke="#1E1B18" strokeWidth="4" />
-      <path d="M28 52 L40 38 L52 60 L64 40 L74 52" stroke="#1E1B18" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </svg>
-
-    {/* Bottom-right rounded triangle */}
-    <svg
-      width="84"
-      height="84"
-      viewBox="0 0 100 100"
-      className="absolute -right-3 bottom-24 hidden md:block opacity-80 animate-float-slow"
-      style={{ '--base-rot': '-8deg' } as React.CSSProperties}
-    >
       <path
-        d="M50 14 Q56 14 60 20 L86 68 Q90 78 78 78 L22 78 Q10 78 14 68 L40 20 Q44 14 50 14 Z"
-        fill="#E8E1FF"
+        d="M32 52 C14 40, 8 28, 12 19 C15 12, 25 11, 32 19 C39 11, 49 12, 52 19 C56 28, 50 40, 32 52 Z"
+        fill="#C9FBE4"
         stroke="#1E1B18"
-        strokeWidth="4"
+        strokeWidth="3.5"
         strokeLinejoin="round"
       />
+      <circle cx="25" cy="27" r="2.2" fill="#1E1B18" />
+      <circle cx="39" cy="27" r="2.2" fill="#1E1B18" />
+      <path d="M29 31 Q32 34 35 31" stroke="#1E1B18" strokeWidth="2.3" strokeLinecap="round" fill="none" />
     </svg>
+
+    <div
+      className="absolute right-4 bottom-24 hidden md:block opacity-85 animate-float-slow"
+      style={{ '--base-rot': '-8deg' } as React.CSSProperties}
+    >
+      <KawaiiStarSticker color="#E8E1FF" size={68} />
+    </div>
   </div>
 );

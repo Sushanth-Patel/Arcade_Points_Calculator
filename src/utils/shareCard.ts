@@ -106,8 +106,8 @@ export function downloadShareCard(state: CalculatorState, score: ScoreBreakdown)
   ctx.fillText(`ARCADE ${state.season} CARD`, 112, 117);
 
   ctx.fillStyle = '#1E1B18';
-  ctx.font = '800 24px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('ArcadePop.app', 816, 118);
+  ctx.font = '800 20px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Arcade Points Calculator', 724, 118);
 
   // Big Tier & Total Score hero box
   drawNbBox(ctx, 88, 162, 420, 286, 28, score.currentTier.softColor, 7, 4);

@@ -1,7 +1,7 @@
 {
-  "name": "ArcadePop — Google Skills Arcade Calculator",
-  "short_name": "ArcadePop",
-  "description": "Calculate Google Skills Arcade 2026 points, official swag tiers, and Facilitator milestones.",
+  "name": "Arcade Points Calculator",
+  "short_name": "Arcade Calc",
+  "description": "Calculate Google Skills Arcade points, track official swag tiers, and view Facilitator milestones.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FFFBF0",

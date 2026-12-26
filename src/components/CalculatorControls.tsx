@@ -1,5 +1,5 @@
 import React from 'react';
-import { Minus, Plus, Zap, RefreshCw } from 'lucide-react';
+import { Minus, Plus, Zap } from 'lucide-react';
 import type { CalculatorState, ScoreBreakdown } from '../utils/calculator';
 import { GamepadSticker, TriviaSticker, SkillBadgeSticker } from './GeometricFigures';
 
@@ -7,8 +7,6 @@ interface CalculatorControlsProps {
   state: CalculatorState;
   score: ScoreBreakdown;
   onChange: (patch: Partial<CalculatorState>) => void;
-  checkedCounts: { games: number; trivia: number; skillBadges: number; specialBonus: number };
-  onSyncFromChecklist: () => void;
 }
 
 interface CounterRowProps {
@@ -112,34 +110,16 @@ export const CalculatorControls: React.FC<CalculatorControlsProps> = ({
   state,
   score,
   onChange,
-  checkedCounts,
-  onSyncFromChecklist,
 }) => {
-  const totalChecked =
-    checkedCounts.games + checkedCounts.trivia + checkedCounts.skillBadges + checkedCounts.specialBonus;
-
   return (
     <div className="nb-card p-5 sm:p-6 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
-            Badge Counters
-          </h2>
-          <p className="text-xs font-medium text-[#70685E]">
-            Drag sliders, tap steppers, or sync directly from your Syllabus checklist.
-          </p>
-        </div>
-
-        {totalChecked > 0 && (
-          <button
-            type="button"
-            onClick={onSyncFromChecklist}
-            className="nb-btn-sm px-3 py-1.5 bg-[#C9FBE4] text-xs text-[#1E1B18]"
-          >
-            <RefreshCw size={13} strokeWidth={2.75} />
-            Sync Checklist ({totalChecked})
-          </button>
-        )}
+      <div className="mb-4">
+        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
+          Badge Counters
+        </h2>
+        <p className="text-xs font-medium text-[#70685E]">
+          Adjust sliders or steppers — updates automatically with your URL &amp; Syllabus checklist.
+        </p>
       </div>
 
       <div className="space-y-3.5">

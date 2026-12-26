@@ -392,8 +392,8 @@ export const FAQ_ITEMS = [
     a: 'Enrolled Facilitator participants must earn both the GEAR program badge and the Arcade - GEAR badge on their Google Developer profile. Milestone bonuses do not stack — you receive only the highest milestone achieved (M1: +5, M2: +15, M3: +25, Ultimate: +35). Completing Milestone 1 and submitting your Vertex AI Agent verification earns an extra +10 bonus points.',
   },
   {
-    q: 'How does automatic URL extraction work on ArcadePop?',
-    a: 'Paste your public Google Skills profile URL (skills.google/public_profiles/... or cloudskillsboost.google/public_profiles/...) and click Calculate. ArcadePop fetches your public page, extracts your name and earned badges, removes duplicates, and computes your Arcade points automatically — no login or password ever needed.',
+    q: 'How does automatic URL extraction work?',
+    a: 'Paste your public Google Skills profile URL (skills.google/public_profiles/... or cloudskillsboost.google/public_profiles/...) and click Calculate Points. Your profile view, earned badges, and deduplicated totals load automatically — no login or password needed.',
   },
   {
     q: 'What are the official eligibility rules for claiming swag?',

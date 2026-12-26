@@ -189,7 +189,7 @@ export async function fetchPublicProfile(
   if (customProxy && customProxy.trim()) {
     const base = customProxy.trim().replace(/\/$/, '');
     routes.push({
-      label: 'ArcadePop Proxy',
+      label: 'Profile Proxy',
       url: `${base}?url=${encodeURIComponent(normalizedUrl)}`,
       timeout: 12000,
     });

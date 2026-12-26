@@ -226,6 +226,14 @@ export function buildGoalPaths(state: CalculatorState, targetTier: SwagTier): Go
   return paths;
 }
 
+export type ParsedBadgeCategory = 'game' | 'trivia' | 'skill' | 'special' | 'gear';
+
+export interface ParsedBadgeItem {
+  title: string;
+  category: ParsedBadgeCategory;
+  pointsLabel: string;
+}
+
 export interface ParsedProfileResult {
   games: number;
   trivia: number;
@@ -234,6 +242,7 @@ export interface ParsedProfileResult {
   duplicatesRemoved: number;
   detectedGear: boolean;
   detectedTitles: string[];
+  badges: ParsedBadgeItem[];
   rawMatchesCount: number;
 }
 
@@ -263,6 +272,7 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
       duplicatesRemoved: 0,
       detectedGear: false,
       detectedTitles: [],
+      badges: [],
       rawMatchesCount: 0,
     };
   }
@@ -320,6 +330,7 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
   let specialBonus = 0;
   let detectedGear = false;
   const detectedTitles: string[] = [];
+  const badges: ParsedBadgeItem[] = [];
 
   for (const line of candidateLines) {
     const key = line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -334,12 +345,14 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     if (/\bgear\b|first ai agent/i.test(line)) {
       detectedGear = true;
       detectedTitles.push(`[GEAR] ${line}`);
+      badges.push({ title: line, category: 'gear', pointsLabel: '+10 w/ M1' });
       continue;
     }
 
     if (/\btrivia\b/i.test(line)) {
       trivia++;
       detectedTitles.push(`[TRIVIA] ${line}`);
+      badges.push({ title: line, category: 'trivia', pointsLabel: '1 pt' });
     } else if (
       /\blevel\s*[1-3]\b|arcade\s*(base\s*camp|trail|certification|hero|diurnal|adventure)|work meets play|future ready|prompt arcade|cloud hero/i.test(
         line
@@ -347,12 +360,15 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     ) {
       games++;
       detectedTitles.push(`[GAME] ${line}`);
+      badges.push({ title: line, category: 'game', pointsLabel: '1 pt' });
     } else if (/\blab[-\s]?free\b|special\s*event/i.test(line)) {
       specialBonus++;
       detectedTitles.push(`[SPECIAL] ${line}`);
+      badges.push({ title: line, category: 'special', pointsLabel: '1 pt' });
     } else {
       skillBadges++;
       detectedTitles.push(`[SKILL] ${line}`);
+      badges.push({ title: line, category: 'skill', pointsLabel: '0.5 pt' });
     }
   }
 
@@ -364,38 +380,39 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     duplicatesRemoved,
     detectedGear,
     detectedTitles: detectedTitles.slice(0, 60),
+    badges,
     rawMatchesCount: candidateLines.length,
   };
 }
 
 export function formatSummaryText(state: CalculatorState, score: ScoreBreakdown): string {
   const lines = [
-    `🎮 Google Cloud Arcade ${state.season} Score Summary`,
-    `━━━━━━━━━━━━━━━━━━━━━━`,
-    `🏆 Total Points: ${score.totalPoints} pts`,
-    `✨ Current Tier: ${score.currentTier.name}`,
+    `Google Skills Arcade Score Summary`,
+    `----------------------`,
+    `Total Points: ${score.totalPoints} pts`,
+    `Current Tier: ${score.currentTier.name}`,
     score.nextTier
-      ? `🎯 Next Tier: ${score.nextTier.name} (${score.pointsToNextTier} pts to go)`
-      : `🎉 MAX TIER UNLOCKED!`,
+      ? `Next Tier: ${score.nextTier.name} (${score.pointsToNextTier} pts to go)`
+      : `Max tier unlocked`,
     ``,
-    `📊 Breakdown:`,
-    `• Arcade Games: ${state.games} (${score.gamePoints} pts)`,
-    `• Trivia Badges: ${state.trivia} (${score.triviaPoints} pts)`,
-    `• Skill Badges: ${state.skillBadges} (${score.skillPoints} pts${score.unpairedSkillBadge ? ', +1 unpaired' : ''})`,
+    `Breakdown:`,
+    `- Arcade Games: ${state.games} (${score.gamePoints} pts)`,
+    `- Trivia Badges: ${state.trivia} (${score.triviaPoints} pts)`,
+    `- Skill Badges: ${state.skillBadges} (${score.skillPoints} pts${score.unpairedSkillBadge ? ', +1 unpaired' : ''})`,
   ];
 
   if (score.specialPoints > 0) {
-    lines.push(`• Special / Bonus: ${score.specialPoints} pts`);
+    lines.push(`- Special / Bonus: ${score.specialPoints} pts`);
   }
   if (state.facilitatorMode) {
     lines.push(
-      `• Facilitator Bonus: +${score.milestoneBonusPoints} pts (${score.highestMilestone ? score.highestMilestone.name : 'In Progress'})`
+      `- Facilitator Bonus: +${score.milestoneBonusPoints} pts (${score.highestMilestone ? score.highestMilestone.name : 'In Progress'})`
     );
     if (score.gearBonusPoints > 0) {
-      lines.push(`• GEAR AI Agent Extra: +${score.gearBonusPoints} pts`);
+      lines.push(`- GEAR AI Agent Extra: +${score.gearBonusPoints} pts`);
     }
   }
 
-  lines.push(``, `Calculated with ArcadePop (Soft Neobrutalist Calculator)`);
+  lines.push(``, `Calculated with Arcade Points Calculator`);
   return lines.join('\n');
 }

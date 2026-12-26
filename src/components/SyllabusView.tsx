@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Check, Clock, Layers, RefreshCw, Sparkles } from 'lucide-react';
+import { Search, Check, Clock, Layers, CheckCircle2 } from 'lucide-react';
 import { BADGE_CATALOG, type BadgeCategory } from '../data/arcadeData';
 
 interface SyllabusViewProps {
   checkedIds: string[];
   onToggleBadge: (id: string) => void;
-  onSyncToCalculator: () => void;
   onClearChecked: () => void;
 }
 
@@ -27,7 +26,6 @@ const DIFF_COLORS: Record<string, string> = {
 export const SyllabusView: React.FC<SyllabusViewProps> = ({
   checkedIds,
   onToggleBadge,
-  onSyncToCalculator,
   onClearChecked,
 }) => {
   const [filter, setFilter] = useState<BadgeCategory | 'all'>('all');
@@ -54,31 +52,26 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
       <div className="nb-card-lg p-6 bg-[#C9FBE4] flex flex-wrap items-center justify-between gap-4">
         <div className="max-w-2xl">
           <span className="nb-sticker inline-flex items-center gap-1.5 px-3 py-1 bg-white text-[11px] uppercase mb-2">
-            <Sparkles size={12} strokeWidth={2.75} />
-            Interactive Syllabus Tracker
+            <CheckCircle2 size={12} strokeWidth={2.75} className="text-[#16A34A]" />
+            Auto-Synced to Calculator
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1B18]">
             Arcade Badge Catalog
           </h1>
           <p className="mt-2 text-sm font-medium text-[#1E1B18]/80">
-            Check off completed Arcade Games, Trivia quizzes, Skill Badges, and GEAR tracks — then hit Sync to push your exact counts straight into the Calculator!
+            Checking or unchecking any badge updates your calculator points and tier progress automatically.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onSyncToCalculator}
-            className="nb-btn px-4 py-2.5 bg-[#FFE066] text-xs sm:text-sm text-[#1E1B18]"
-          >
-            <RefreshCw size={16} strokeWidth={2.5} />
-            Sync {checkedIds.length} Checked
-          </button>
+          <span className="nb-pill px-3.5 py-2 bg-[#FFE066] text-xs font-mono-num font-extrabold">
+            {checkedIds.length} Checked
+          </span>
           {checkedIds.length > 0 && (
             <button
               type="button"
               onClick={onClearChecked}
-              className="nb-btn-sm px-3 py-2.5 bg-white text-xs text-[#4A443D]"
+              className="nb-btn-sm px-3 py-2 bg-white text-xs text-[#4A443D]"
             >
               Clear All
             </button>
