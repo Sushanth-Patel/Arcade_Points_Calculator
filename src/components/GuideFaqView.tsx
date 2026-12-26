@@ -70,7 +70,7 @@ export const GuideFaqView: React.FC = () => {
           <div className="nb-card-sm p-4 bg-white font-mono-num text-xs sm:text-sm font-bold leading-relaxed space-y-1.5">
             <div>Game Points   = Games × 1</div>
             <div>Trivia Points = Trivia × 1</div>
-            <div>Skill Points  = floor(Skill Badges ÷ 2)</div>
+            <div>Skill Points  = Skill Badges × 0.5</div>
             <div>Facilitator   = Highest Milestone Bonus</div>
             <div>GEAR Extra    = +10 (requires M1+)</div>
             <div className="pt-2 border-t-2 border-dashed border-[#1E1B18]/30 font-extrabold text-[#1E1B18]">
@@ -137,6 +137,37 @@ export const GuideFaqView: React.FC = () => {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Essential Rules & Why Some Badges Don't Count */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {[
+          {
+            title: '1. Public Profile Activation',
+            body: 'Set your Google Skills profile to Public under Profile Settings → Share Profile so your earned badges can be read accurately.',
+            bg: '#E0F1FF',
+          },
+          {
+            title: '2. Badge Sync Latency (10m – 2h)',
+            body: 'Newly completed labs can take 10 minutes to 2 hours to appear on your public profile. If a badge is missing, wait briefly and re-calculate.',
+            bg: '#FFF4C2',
+          },
+          {
+            title: '3. Duplicate Badge Filtering',
+            body: 'Repeating the same Game, Trivia, or Skill Badge never awards extra points. Duplicates and badges earned before 2026 are filtered automatically.',
+            bg: '#D6FBEF',
+          },
+          {
+            title: '4. Read-Only Privacy & Security',
+            body: 'No passwords, logins, or tokens are ever requested. Your saved profile URLs stay strictly in your own browser storage.',
+            bg: '#F4E4FF',
+          },
+        ].map((card) => (
+          <div key={card.title} className="nb-card-sm p-4" style={{ backgroundColor: card.bg }}>
+            <h3 className="font-display text-sm font-extrabold text-[#161B26]">{card.title}</h3>
+            <p className="text-xs font-medium text-[#475467] mt-1 leading-relaxed">{card.body}</p>
+          </div>
+        ))}
       </div>
 
       {/* Accordion FAQ */}

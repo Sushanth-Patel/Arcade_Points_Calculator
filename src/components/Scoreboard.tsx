@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, Download, RotateCcw, ArrowRight, Trophy, Flame } from 'lucide-react';
 import { SEASONS, type SeasonId } from '../data/arcadeData';
-import type { CalculatorState, ScoreBreakdown } from '../utils/calculator';
-import { formatSummaryText } from '../utils/calculator';
+import { formatPts, formatSummaryText, type CalculatorState, type ScoreBreakdown } from '../utils/calculator';
 import { downloadShareCard } from '../utils/shareCard';
 import { GamepadSticker, TriviaSticker, SkillBadgeSticker, TrophySticker } from './GeometricFigures';
 
@@ -70,7 +69,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
             className="font-mono-num text-6xl sm:text-7xl font-extrabold tracking-tight text-[#1E1B18] leading-none"
             aria-live="polite"
           >
-            {score.totalPoints}
+            {formatPts(score.totalPoints)}
           </span>
           <div className="leading-tight">
             <div className="font-display text-lg font-extrabold text-[#1E1B18]">ARCADE PTS</div>
@@ -78,7 +77,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
               {score.nextTier ? (
                 <span className="inline-flex items-center gap-1">
                   <Flame size={13} className="text-[#E11D48]" strokeWidth={2.5} />
-                  {score.pointsToNextTier} pts to {score.nextTier.name.replace('Arcade ', '')}
+                  {formatPts(score.pointsToNextTier)} pts to {score.nextTier.name.replace('Arcade ', '')}
                 </span>
               ) : (
                 'MAX TIER REACHED!'
@@ -161,7 +160,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
               <SkillBadgeSticker size={30} />
             </div>
             <div className="mt-2 font-mono-num text-3xl font-extrabold text-[#1E1B18]">
-              {score.skillPoints}
+              {formatPts(score.skillPoints)}
             </div>
             <div className="text-[11px] font-bold text-[#4A443D]">
               {state.skillBadges} badges (2=1pt)

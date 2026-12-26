@@ -1,6 +1,6 @@
 import React from 'react';
 import { Minus, Plus, Zap } from 'lucide-react';
-import type { CalculatorState, ScoreBreakdown } from '../utils/calculator';
+import { formatPts, type CalculatorState, type ScoreBreakdown } from '../utils/calculator';
 import { GamepadSticker, TriviaSticker, SkillBadgeSticker } from './GeometricFigures';
 
 interface CalculatorControlsProps {
@@ -152,7 +152,7 @@ export const CalculatorControls: React.FC<CalculatorControlsProps> = ({
           rule="Hands-on Challenge Lab badges · 2 badges = 1 pt"
           value={state.skillBadges}
           max={80}
-          pointsDisplay={`+${score.skillPoints} pts`}
+          pointsDisplay={`+${formatPts(score.skillPoints)} pts`}
           bgColor="#E5FDF1"
           sliderClass="nb-range-mint"
           icon={<SkillBadgeSticker size={30} />}
@@ -160,12 +160,12 @@ export const CalculatorControls: React.FC<CalculatorControlsProps> = ({
           hint={
             <div className="flex items-center gap-2 text-xs font-bold">
               {score.unpairedSkillBadge ? (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FFE066] border-2 border-[#1E1B18] text-[#1E1B18]">
-                  ⚡ 1 unpaired badge! Finish 1 more Skill Badge to earn +1 pt
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4C2] border border-[#161B26]/15 text-[#161B26]">
+                  0.5 pt counted · finish 1 more Skill Badge for a full point
                 </span>
               ) : (
-                <span className="text-[#2F6A4F]">
-                  ✓ All Skill Badges cleanly paired ({state.skillBadges} ÷ 2 = {score.skillPoints} pts)
+                <span className="text-[#047857]">
+                  {state.skillBadges} × 0.5 = {formatPts(score.skillPoints)} pts
                 </span>
               )}
             </div>

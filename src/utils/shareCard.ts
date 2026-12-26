@@ -1,4 +1,4 @@
-import type { CalculatorState, ScoreBreakdown } from './calculator';
+import { formatPts, type CalculatorState, type ScoreBreakdown } from './calculator';
 
 function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
@@ -121,7 +121,7 @@ export function downloadShareCard(state: CalculatorState, score: ScoreBreakdown)
   // Total number
   ctx.fillStyle = '#1E1B18';
   ctx.font = '800 124px "JetBrains Mono", monospace';
-  ctx.fillText(String(score.totalPoints), 114, 355);
+  ctx.fillText(formatPts(score.totalPoints), 114, 355);
 
   ctx.font = '800 26px "Bricolage Grotesque", sans-serif';
   ctx.fillText('TOTAL ARCADE PTS', 118, 405);
@@ -130,7 +130,7 @@ export function downloadShareCard(state: CalculatorState, score: ScoreBreakdown)
   const tiles = [
     { label: 'ARCADE GAMES', value: `${state.games}`, sub: `${score.gamePoints} pts`, bg: '#CFEAFF', x: 540, y: 162 },
     { label: 'TRIVIA BADGES', value: `${state.trivia}`, sub: `${score.triviaPoints} pts`, bg: '#FFD6DE', x: 774, y: 162 },
-    { label: 'SKILL BADGES', value: `${state.skillBadges}`, sub: `${score.skillPoints} pts`, bg: '#C9FBE4', x: 540, y: 312 },
+    { label: 'SKILL BADGES', value: `${state.skillBadges}`, sub: `${formatPts(score.skillPoints)} pts`, bg: '#C9FBE4', x: 540, y: 312 },
     {
       label: 'BONUS / FACILITATOR',
       value: `+${score.milestoneBonusPoints + score.gearBonusPoints + score.specialPoints}`,
@@ -177,7 +177,7 @@ export function downloadShareCard(state: CalculatorState, score: ScoreBreakdown)
   ctx.fillStyle = '#1E1B18';
   ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
   const footerMsg = score.nextTier
-    ? `${score.pointsToNextTier} more points to unlock ${score.nextTier.name} (${score.nextTier.minPoints} pts)!`
+    ? `${formatPts(score.pointsToNextTier)} more points to unlock ${score.nextTier.name} (${score.nextTier.minPoints} pts)!`
     : `MAX ${state.season} TIER REACHED — Ready for the Prize Counter!`;
   ctx.fillText(footerMsg, 92, 558);
 

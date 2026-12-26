@@ -8,6 +8,7 @@ import { Scoreboard } from './components/Scoreboard';
 import { CalculatorControls } from './components/CalculatorControls';
 import { FacilitatorPanel } from './components/FacilitatorPanel';
 import { GoalPlanner } from './components/GoalPlanner';
+import { BasecampSchedule } from './components/BasecampSchedule';
 import { SwagTiersView } from './components/SwagTiersView';
 import { UpdatesView } from './components/UpdatesView';
 import { SyllabusView } from './components/SyllabusView';
@@ -345,6 +346,8 @@ export function App() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         updatesCount={updates?.announcements.length ?? 0}
+        avatarUrl={activeProfile?.avatarUrl ?? null}
+        profileName={activeProfile?.profileName ?? null}
       />
 
       <main className="relative z-10 flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-4 pb-6">
@@ -431,6 +434,8 @@ export function App() {
               season={state.season}
               onApplyPlan={handleApplyPlan}
             />
+
+            <BasecampSchedule />
           </div>
         )}
 

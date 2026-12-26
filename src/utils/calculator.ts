@@ -40,6 +40,19 @@ export interface ScoreBreakdown {
   maxThreshold: number;
 }
 
+export function formatPts(n: number): string {
+  const rounded = Math.round(n * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+/**
+ * Official Google Skills Arcade scoring:
+ * - Game Badge: 1.0 pt each
+ * - Trivia Badge: 1.0 pt each
+ * - Skill Badge: 0.5 pt each (2 skill badges = 1.0 pt)
+ * - Facilitator Milestone: highest unlocked non-stacking bonus (+5 / +15 / +25 / +35)
+ * - Bonus Quest (GEAR AI Agent): +10 pts (when enabled)
+ */
 export function calculateScore(state: CalculatorState): ScoreBreakdown {
   const games = Math.max(0, Math.floor(state.games));
   const trivia = Math.max(0, Math.floor(state.trivia));
@@ -48,11 +61,10 @@ export function calculateScore(state: CalculatorState): ScoreBreakdown {
 
   const gamePoints = games;
   const triviaPoints = trivia;
-  const skillPoints = Math.floor(skillBadges / 2);
+  const skillPoints = Math.round(skillBadges * 0.5 * 10) / 10;
   const unpairedSkillBadge = skillBadges % 2 === 1;
-  const baseArcadePoints = gamePoints + triviaPoints + skillPoints + specialPoints;
+  const baseArcadePoints = Math.round((gamePoints + triviaPoints + skillPoints + specialPoints) * 10) / 10;
 
-  // Determine highest achieved facilitator milestone (non-stacking!)
   let highestMilestone: FacilitatorMilestone | null = null;
   let nextMilestone: FacilitatorMilestone | null = null;
 
@@ -68,9 +80,9 @@ export function calculateScore(state: CalculatorState): ScoreBreakdown {
 
   const milestoneBonusPoints = state.facilitatorMode && highestMilestone ? highestMilestone.bonusPoints : 0;
   const gearEligible = state.facilitatorMode && highestMilestone !== null;
-  const gearBonusPoints = gearEligible && state.gearBonus ? GEAR_BONUS_POINTS : 0;
+  const gearBonusPoints = state.gearBonus ? GEAR_BONUS_POINTS : 0;
 
-  const totalPoints = baseArcadePoints + milestoneBonusPoints + gearBonusPoints;
+  const totalPoints = Math.round((baseArcadePoints + milestoneBonusPoints + gearBonusPoints) * 10) / 10;
 
   const seasonConfig = SEASONS[state.season];
   const tiers = seasonConfig.tiers;
@@ -86,7 +98,9 @@ export function calculateScore(state: CalculatorState): ScoreBreakdown {
     }
   }
 
-  const pointsToNextTier = nextTier ? Math.max(0, nextTier.minPoints - totalPoints) : 0;
+  const pointsToNextTier = nextTier
+    ? Math.max(0, Math.round((nextTier.minPoints - totalPoints) * 10) / 10)
+    : 0;
   const overallProgressPct = Math.min(100, (totalPoints / maxThreshold) * 100);
 
   let tierSegmentPct = 100;
@@ -134,21 +148,17 @@ export interface GoalPath {
 
 export function buildGoalPaths(state: CalculatorState, targetTier: SwagTier): GoalPath[] {
   const current = calculateScore(state);
-  const gap = targetTier.minPoints - current.totalPoints;
-
-  if (gap <= 0) {
-    return [];
-  }
+  const gap = Math.ceil(targetTier.minPoints - current.totalPoints);
+  if (gap <= 0) return [];
 
   const paths: GoalPath[] = [];
 
-  // Path 1: Fast Game & Trivia Sprint
   const fastTrivia = Math.min(gap, 6);
   const fastGames = Math.max(0, gap - fastTrivia);
   paths.push({
     id: 'fast-sprint',
     title: 'Fast Sprint (Games + Trivia)',
-    subtitle: 'Quickest points per hour since every Game & Trivia badge counts as a full 1 pt.',
+    subtitle: 'Quickest points per hour since every Game & Trivia badge is 1 full pt.',
     badgeLabel: 'FASTEST',
     color: '#FF8DA1',
     addGames: fastGames,
@@ -156,13 +166,12 @@ export function buildGoalPaths(state: CalculatorState, targetTier: SwagTier): Go
     addSkillBadges: 0,
     enableFacilitator: state.facilitatorMode,
     enableGear: state.gearBonus,
-    resultingPoints: current.totalPoints + fastGames + fastTrivia,
+    resultingPoints: Math.round((current.totalPoints + fastGames + fastTrivia) * 10) / 10,
   });
 
-  // Path 2: Balanced Mix
   const pairOffset = current.unpairedSkillBadge ? 1 : 0;
   const targetSkillPts = Math.ceil(gap * 0.4);
-  const balSkills = targetSkillPts * 2 - pairOffset;
+  const balSkills = Math.max(0, targetSkillPts * 2 - pairOffset);
   const remainingAfterSkill = Math.max(0, gap - targetSkillPts);
   const balTrivia = Math.min(remainingAfterSkill, Math.ceil(remainingAfterSkill * 0.35));
   const balGames = Math.max(0, remainingAfterSkill - balTrivia);
@@ -170,23 +179,22 @@ export function buildGoalPaths(state: CalculatorState, targetTier: SwagTier): Go
     ...state,
     games: state.games + balGames,
     trivia: state.trivia + balTrivia,
-    skillBadges: state.skillBadges + Math.max(0, balSkills),
+    skillBadges: state.skillBadges + balSkills,
   });
   paths.push({
     id: 'balanced',
     title: 'Balanced Builder Mix',
-    subtitle: 'Spreads effort evenly across Arcade Games, quick Trivia quizzes, and Skill Badges.',
+    subtitle: 'Spreads effort evenly across Games, Trivia quizzes, and Skill Badges.',
     badgeLabel: 'BALANCED',
     color: '#7AC4FF',
     addGames: balGames,
     addTrivia: balTrivia,
-    addSkillBadges: Math.max(0, balSkills),
+    addSkillBadges: balSkills,
     enableFacilitator: state.facilitatorMode,
     enableGear: state.gearBonus,
     resultingPoints: simBalanced.totalPoints,
   });
 
-  // Path 3: Facilitator Bonus Jump (if there is an unreached milestone)
   const milestoneCandidate = FACILITATOR_MILESTONES.find(
     (m) => m.requiredGames > state.games || m.requiredSkillBadges > state.skillBadges
   );
@@ -202,16 +210,12 @@ export function buildGoalPaths(state: CalculatorState, targetTier: SwagTier): Go
       skillBadges: state.skillBadges + needSkills,
     };
     const simMilestone = calculateScore(simState);
-    const stillShort = Math.max(0, targetTier.minPoints - simMilestone.totalPoints);
-    const extraGames = stillShort;
-    const finalSim = calculateScore({
-      ...simState,
-      games: simState.games + extraGames,
-    });
+    const extraGames = Math.max(0, Math.ceil(targetTier.minPoints - simMilestone.totalPoints));
+    const finalSim = calculateScore({ ...simState, games: simState.games + extraGames });
     paths.push({
       id: 'facilitator-jump',
       title: `Unlock ${milestoneCandidate.name} Bonus`,
-      subtitle: `Triggers +${milestoneCandidate.bonusPoints} bonus pts${!state.gearBonus ? ' + GEAR +10' : ''} to skyrocket past ${targetTier.name}!`,
+      subtitle: `Adds +${milestoneCandidate.bonusPoints} bonus pts${!state.gearBonus ? ' + 10 GEAR' : ''} toward ${targetTier.name}.`,
       badgeLabel: 'MAX VALUE',
       color: '#FFE066',
       addGames: needGames + extraGames,
@@ -231,7 +235,11 @@ export type ParsedBadgeCategory = 'game' | 'trivia' | 'skill' | 'special' | 'gea
 export interface ParsedBadgeItem {
   title: string;
   category: ParsedBadgeCategory;
+  pointsValue: number;
   pointsLabel: string;
+  earnedDate?: string | null;
+  excluded?: boolean;
+  excludeReason?: string;
 }
 
 export interface ParsedProfileResult {
@@ -240,6 +248,7 @@ export interface ParsedProfileResult {
   skillBadges: number;
   specialBonus: number;
   duplicatesRemoved: number;
+  excludedCount: number;
   detectedGear: boolean;
   detectedTitles: string[];
   badges: ParsedBadgeItem[];
@@ -261,7 +270,31 @@ export function isValidSkillsBoostUrl(url: string): boolean {
   }
 }
 
-export function parseProfileText(rawInput: string): ParsedProfileResult {
+export function classifyBadgeTitle(title: string): {
+  category: ParsedBadgeCategory;
+  pointsValue: number;
+  pointsLabel: string;
+} {
+  if (/\bgear\b|first ai agent/i.test(title)) {
+    return { category: 'gear', pointsValue: 0, pointsLabel: 'GEAR' };
+  }
+  if (/\btrivia\b/i.test(title)) {
+    return { category: 'trivia', pointsValue: 1, pointsLabel: '1 pt' };
+  }
+  if (
+    /\blevel\s*[1-3]\b|arcade\s*(base\s*camp|trail|certification|hero|diurnal|adventure|sprint|cup|arena|finish)|work meets play|future ready|prompt arcade|cloud hero|the arcade|google cloud arcade/i.test(
+      title
+    )
+  ) {
+    return { category: 'game', pointsValue: 1, pointsLabel: '1 pt' };
+  }
+  if (/\blab[-\s]?free\b|special\s*event/i.test(title)) {
+    return { category: 'special', pointsValue: 1, pointsLabel: '1 pt' };
+  }
+  return { category: 'skill', pointsValue: 0.5, pointsLabel: '0.5 pt' };
+}
+
+export function parseProfileText(rawInput: string, targetYear = 2026): ParsedProfileResult {
   const text = rawInput.trim();
   if (!text) {
     return {
@@ -270,6 +303,7 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
       skillBadges: 0,
       specialBonus: 0,
       duplicatesRemoved: 0,
+      excludedCount: 0,
       detectedGear: false,
       detectedTitles: [],
       badges: [],
@@ -277,53 +311,68 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     };
   }
 
-  let candidateLines: string[] = [];
+  let entries: { title: string; earnedDate: string | null }[] = [];
 
-  // If HTML was pasted, parse DOM cleanly to extract badge titles
   if (/<[a-z][\s\S]*>/i.test(text)) {
     try {
       const parser = new DOMParser();
       const doc = parser.parseFromString(text, 'text/html');
-      const selectors = [
-        '.profile-badge .ql-title-medium',
-        '.profile-badge span',
-        '.ql-title-medium',
-        'h3',
-        'h4',
-        'img[alt]',
-      ];
-      for (const sel of selectors) {
-        const nodes = doc.querySelectorAll(sel);
-        nodes.forEach((node) => {
-          const val = node.tagName === 'IMG'
-            ? (node.getAttribute('alt') || '')
-            : (node.textContent || '');
-          const clean = val.replace(/\s+/g, ' ').trim();
-          if (clean.length >= 6 && clean.length <= 120) {
-            candidateLines.push(clean);
+      const cards = doc.querySelectorAll('.profile-badge');
+      if (cards.length > 0) {
+        cards.forEach((card) => {
+          const titleNode = card.querySelector('.ql-title-medium, h3, h4, span');
+          const clean = titleNode?.textContent?.replace(/\s+/g, ' ').trim() || '';
+          const dateMatch = card.textContent?.match(/Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/i);
+          if (clean.length >= 5 && clean.length <= 140) {
+            entries.push({ title: clean, earnedDate: dateMatch?.[1] ?? null });
           }
         });
-        if (candidateLines.length >= 3) break;
+      } else {
+        doc.querySelectorAll('.ql-title-medium, h3, h4').forEach((node) => {
+          const clean = node.textContent?.replace(/\s+/g, ' ').trim() || '';
+          if (clean.length >= 6 && clean.length <= 120) {
+            entries.push({ title: clean, earnedDate: null });
+          }
+        });
       }
     } catch {
-      // Fall back to line split below
+      // Fallback below
     }
   }
 
-  if (candidateLines.length === 0) {
-    candidateLines = text
-      .split(/\r?\n/)
-      .map((l) => l.replace(/\s+/g, ' ').trim())
-      .filter((l) => {
-        if (l.length < 6 || l.length > 120) return false;
-        if (/^earned\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(l)) return false;
-        if (/^(learn more|share|view badge|profile|badges|labs|public profile|sign in)/i.test(l)) return false;
-        return true;
-      });
+  if (entries.length === 0) {
+    const rawLines = text.split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim());
+    for (let i = 0; i < rawLines.length; i++) {
+      const line = rawLines[i];
+      if (!line || line.length < 5 || line.length > 140) continue;
+      if (/^earned\s+/i.test(line)) continue;
+      if (
+        /^(learn more|share|view badge|profile|badges|labs|public profile|sign in|skip to|member since|refresh page|privacy|terms|about|report abuse|cookie|league|google skills|arcade points)/i.test(
+          line
+        )
+      ) {
+        continue;
+      }
+
+      // Check inline date: "Prompt Design in Vertex AI || Earned Mar 12, 2026"
+      const [cleanTitlePart, inlineDate] = line.split('||').map((s) => s.trim());
+      let earnedDate: string | null = inlineDate || null;
+
+      // Also check next line for "Earned Mon DD, YYYY"
+      if (!earnedDate && i + 1 < rawLines.length) {
+        const nextDate = rawLines[i + 1].match(/Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/i);
+        if (nextDate?.[1]) earnedDate = nextDate[1];
+      }
+
+      if (cleanTitlePart.length >= 5) {
+        entries.push({ title: cleanTitlePart, earnedDate });
+      }
+    }
   }
 
   const seen = new Set<string>();
   let duplicatesRemoved = 0;
+  let excludedCount = 0;
   let games = 0;
   let trivia = 0;
   let skillBadges = 0;
@@ -332,8 +381,8 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
   const detectedTitles: string[] = [];
   const badges: ParsedBadgeItem[] = [];
 
-  for (const line of candidateLines) {
-    const key = line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const entry of entries) {
+    const key = entry.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (!key || key.length < 5) continue;
 
     if (seen.has(key)) {
@@ -342,33 +391,48 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     }
     seen.add(key);
 
-    if (/\bgear\b|first ai agent/i.test(line)) {
-      detectedGear = true;
-      detectedTitles.push(`[GEAR] ${line}`);
-      badges.push({ title: line, category: 'gear', pointsLabel: '+10 w/ M1' });
-      continue;
+    const { category, pointsValue, pointsLabel } = classifyBadgeTitle(entry.title);
+
+    // Filter out badges earned before the target Arcade season year (when date is known)
+    let excluded = false;
+    let excludeReason: string | undefined;
+    if (entry.earnedDate) {
+      const yearMatch = entry.earnedDate.match(/(\d{4})/);
+      const year = yearMatch ? Number(yearMatch[1]) : null;
+      if (year && year < targetYear && category !== 'gear') {
+        excluded = true;
+        excludeReason = `Earned ${year}`;
+        excludedCount++;
+      }
     }
 
-    if (/\btrivia\b/i.test(line)) {
+    badges.push({
+      title: entry.title,
+      category,
+      pointsValue: excluded ? 0 : pointsValue,
+      pointsLabel: excluded ? '0 pt' : pointsLabel,
+      earnedDate: entry.earnedDate,
+      excluded,
+      excludeReason,
+    });
+
+    if (excluded) continue;
+
+    if (category === 'gear') {
+      detectedGear = true;
+      detectedTitles.push(`[GEAR] ${entry.title}`);
+    } else if (category === 'trivia') {
       trivia++;
-      detectedTitles.push(`[TRIVIA] ${line}`);
-      badges.push({ title: line, category: 'trivia', pointsLabel: '1 pt' });
-    } else if (
-      /\blevel\s*[1-3]\b|arcade\s*(base\s*camp|trail|certification|hero|diurnal|adventure)|work meets play|future ready|prompt arcade|cloud hero/i.test(
-        line
-      )
-    ) {
+      detectedTitles.push(`[TRIVIA] ${entry.title}`);
+    } else if (category === 'game') {
       games++;
-      detectedTitles.push(`[GAME] ${line}`);
-      badges.push({ title: line, category: 'game', pointsLabel: '1 pt' });
-    } else if (/\blab[-\s]?free\b|special\s*event/i.test(line)) {
+      detectedTitles.push(`[GAME] ${entry.title}`);
+    } else if (category === 'special') {
       specialBonus++;
-      detectedTitles.push(`[SPECIAL] ${line}`);
-      badges.push({ title: line, category: 'special', pointsLabel: '1 pt' });
+      detectedTitles.push(`[SPECIAL] ${entry.title}`);
     } else {
       skillBadges++;
-      detectedTitles.push(`[SKILL] ${line}`);
-      badges.push({ title: line, category: 'skill', pointsLabel: '0.5 pt' });
+      detectedTitles.push(`[SKILL] ${entry.title}`);
     }
   }
 
@@ -378,10 +442,11 @@ export function parseProfileText(rawInput: string): ParsedProfileResult {
     skillBadges,
     specialBonus,
     duplicatesRemoved,
+    excludedCount,
     detectedGear,
-    detectedTitles: detectedTitles.slice(0, 60),
+    detectedTitles: detectedTitles.slice(0, 80),
     badges,
-    rawMatchesCount: candidateLines.length,
+    rawMatchesCount: entries.length,
   };
 }
 
@@ -389,28 +454,28 @@ export function formatSummaryText(state: CalculatorState, score: ScoreBreakdown)
   const lines = [
     `Google Skills Arcade Score Summary`,
     `----------------------`,
-    `Total Points: ${score.totalPoints} pts`,
-    `Current Tier: ${score.currentTier.name}`,
+    `Total Points: ${formatPts(score.totalPoints)} pts`,
+    `Current Tier: ${score.currentTier.id === 'explorer' ? 'None' : score.currentTier.name}`,
     score.nextTier
-      ? `Next Tier: ${score.nextTier.name} (${score.pointsToNextTier} pts to go)`
+      ? `Next Tier: ${score.nextTier.name} (${formatPts(score.pointsToNextTier)} pts to unlock)`
       : `Max tier unlocked`,
     ``,
     `Breakdown:`,
-    `- Arcade Games: ${state.games} (${score.gamePoints} pts)`,
-    `- Trivia Badges: ${state.trivia} (${score.triviaPoints} pts)`,
-    `- Skill Badges: ${state.skillBadges} (${score.skillPoints} pts${score.unpairedSkillBadge ? ', +1 unpaired' : ''})`,
+    `- Arcade Games: ${state.games} (${formatPts(score.gamePoints)} pts)`,
+    `- Trivia Badges: ${state.trivia} (${formatPts(score.triviaPoints)} pts)`,
+    `- Skill Badges: ${state.skillBadges} (${formatPts(score.skillPoints)} pts)`,
   ];
 
   if (score.specialPoints > 0) {
-    lines.push(`- Special / Bonus: ${score.specialPoints} pts`);
+    lines.push(`- Special / Bonus: ${formatPts(score.specialPoints)} pts`);
   }
   if (state.facilitatorMode) {
     lines.push(
       `- Facilitator Bonus: +${score.milestoneBonusPoints} pts (${score.highestMilestone ? score.highestMilestone.name : 'In Progress'})`
     );
-    if (score.gearBonusPoints > 0) {
-      lines.push(`- GEAR AI Agent Extra: +${score.gearBonusPoints} pts`);
-    }
+  }
+  if (score.gearBonusPoints > 0) {
+    lines.push(`- Bonus Quest (GEAR): +${score.gearBonusPoints} pts`);
   }
 
   lines.push(``, `Calculated with Arcade Points Calculator`);
