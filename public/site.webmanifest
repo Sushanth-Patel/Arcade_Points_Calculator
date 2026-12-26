@@ -1,0 +1,16 @@
+{
+  "name": "ArcadePop — Google Skills Arcade Calculator",
+  "short_name": "ArcadePop",
+  "description": "Calculate Google Skills Arcade 2026 points, official swag tiers, and Facilitator milestones.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF0",
+  "theme_color": "#FFE066",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
