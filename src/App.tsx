@@ -4,9 +4,6 @@ import { Sparkles } from 'lucide-react';
 import { Header, type ActiveTab } from './components/Header';
 import { ProfileScanner } from './components/ProfileScanner';
 import { ProfileViewCard, type SavedProfileEntry } from './components/ProfileViewCard';
-import { Scoreboard } from './components/Scoreboard';
-import { CalculatorControls } from './components/CalculatorControls';
-import { FacilitatorPanel } from './components/FacilitatorPanel';
 import { BasecampSchedule } from './components/BasecampSchedule';
 import { SwagTiersView } from './components/SwagTiersView';
 import { UpdatesView } from './components/UpdatesView';
@@ -14,7 +11,7 @@ import { SyllabusView } from './components/SyllabusView';
 import { GuideFaqView } from './components/GuideFaqView';
 import { Footer } from './components/Footer';
 import { FloatingBgFigures } from './components/GeometricFigures';
-import { BADGE_CATALOG, type SampleProfile } from './data/arcadeData';
+import { BADGE_CATALOG } from './data/arcadeData';
 import {
   calculateScore,
   type CalculatorState,
@@ -26,18 +23,18 @@ import {
   type OfficialUpdatesPayload,
 } from './utils/officialUpdates';
 
-const STORAGE_KEY_STATE = 'arcade_calc_state_v2';
+const STORAGE_KEY_STATE = 'arcade_calc_state_v3';
 const STORAGE_KEY_CHECKED = 'arcade_checked_badges_v2';
 const STORAGE_KEY_SAVED = 'arcade_saved_profiles_v1';
 
 const DEFAULT_STATE: CalculatorState = {
   season: '2026',
-  games: 18,
-  trivia: 10,
-  skillBadges: 18,
+  games: 0,
+  trivia: 0,
+  skillBadges: 0,
   specialBonus: 0,
-  facilitatorMode: true,
-  gearBonus: true,
+  facilitatorMode: false,
+  gearBonus: false,
   profileUrl: '',
 };
 
@@ -72,7 +69,7 @@ function loadInitialState(): CalculatorState {
 function loadInitialChecked(): string[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_CHECKED);
-    if (!raw) return ['g1', 'g2', 't1', 's1', 's2'];
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
@@ -179,7 +176,7 @@ export function App() {
     const rank = TIER_RANK[score.currentTier.id] ?? 0;
     const msLevel = score.highestMilestone?.level ?? 0;
 
-    if (rank > prevTierRankRef.current) {
+    if (rank > prevTierRankRef.current && score.totalPoints > 0) {
       fireCelebration();
       showToast(`Unlocked ${score.currentTier.name} (${score.totalPoints} pts)`);
     } else if (msLevel > prevMilestoneRef.current && state.facilitatorMode) {
@@ -256,20 +253,6 @@ export function App() {
     showToast(`Parsed ${parsed.badges.length} unique badges`);
   };
 
-  const handleApplySample = (sample: SampleProfile) => {
-    setState((prev) => ({
-      ...prev,
-      profileUrl: sample.url,
-      games: sample.games,
-      trivia: sample.trivia,
-      skillBadges: sample.skillBadges,
-      specialBonus: sample.specialBonus,
-      facilitatorMode: sample.facilitatorMode,
-      gearBonus: sample.gearBonus,
-    }));
-    setActiveProfile(null);
-  };
-
   const handleToggleBadge = (id: string) => {
     setCheckedIds((prev) => {
       const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
@@ -306,20 +289,7 @@ export function App() {
       specialBonus: 0,
       gearBonus: false,
     }));
-    showToast('Checklist cleared and calculator reset.');
-  };
-
-  const handleReset = () => {
-    setState((prev) => ({
-      ...prev,
-      games: 0,
-      trivia: 0,
-      skillBadges: 0,
-      specialBonus: 0,
-      gearBonus: false,
-    }));
-    setActiveProfile(null);
-    showToast('Reset counts to 0.');
+    showToast('Checklist cleared.');
   };
 
   return (
@@ -346,49 +316,20 @@ export function App() {
                 onChangeState={updateState}
                 onSelectSaved={handleSelectSavedProfile}
                 onOpenTiers={() => setActiveTab('tiers')}
-                onChangeProfile={() => setActiveProfile(null)}
+                onChangeProfile={() => {
+                  setActiveProfile(null);
+                  setState((prev) => ({ ...prev, profileUrl: '' }));
+                }}
               />
             ) : (
-              <>
-                <ProfileScanner
-                  profileUrl={state.profileUrl}
-                  onProfileUrlChange={(profileUrl) => updateState({ profileUrl })}
-                  onApplySample={handleApplySample}
-                  onProfileFetched={handleProfileFetched}
-                  onApplyManual={handleApplyManual}
-                  externalLoading={refetching}
-                  externalStatus={refetchStatus}
-                />
-
-                {/* Connected manual calculator container */}
-                <div className="nb-card-lg bg-white overflow-hidden divide-y divide-[#161B26]/10">
-                  <div className="p-5 sm:p-6">
-                    <Scoreboard
-                      state={state}
-                      score={score}
-                      season={state.season}
-                      onReset={handleReset}
-                      onNavigateTiers={() => setActiveTab('tiers')}
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#161B26]/10">
-                    <div className="lg:col-span-7 p-5 sm:p-6">
-                      <CalculatorControls
-                        state={state}
-                        score={score}
-                        onChange={updateState}
-                      />
-                    </div>
-                    <div className="lg:col-span-5 p-5 sm:p-6 bg-[#FAFBFF]">
-                      <FacilitatorPanel
-                        state={state}
-                        score={score}
-                        onChange={updateState}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </>
+              <ProfileScanner
+                profileUrl={state.profileUrl}
+                onProfileUrlChange={(profileUrl) => updateState({ profileUrl })}
+                onProfileFetched={handleProfileFetched}
+                onApplyManual={handleApplyManual}
+                externalLoading={refetching}
+                externalStatus={refetchStatus}
+              />
             )}
 
             <BasecampSchedule />

@@ -11,7 +11,6 @@ import {
   Link2,
   History,
   RefreshCw,
-  Trophy,
   BadgeCheck,
 } from 'lucide-react';
 import { FACILITATOR_MILESTONES, GEAR_BONUS_POINTS, SEASONS } from '../data/arcadeData';
@@ -36,33 +35,6 @@ interface ProfileViewCardProps {
   onOpenTiers: () => void;
   onChangeProfile: () => void;
 }
-
-const ACHIEVEMENT_BADGES = [
-  {
-    id: 'first',
-    label: 'First Skill',
-    req: 1,
-    img: 'https://cdn.jsdelivr.net/gh/prateekrajput08/ArcadePointsCalci-jsDelivr@main/images/achievement-badges/First%20Skill.png',
-  },
-  {
-    id: 'builder',
-    label: 'Skill Builder',
-    req: 10,
-    img: 'https://cdn.jsdelivr.net/gh/prateekrajput08/ArcadePointsCalci-jsDelivr@main/images/achievement-badges/Skill%20Builder.png',
-  },
-  {
-    id: 's50',
-    label: '50 Skills',
-    req: 50,
-    img: 'https://cdn.jsdelivr.net/gh/prateekrajput08/ArcadePointsCalci-jsDelivr@main/images/achievement-badges/50%20Skills.png',
-  },
-  {
-    id: 's100',
-    label: '100 Skills',
-    req: 100,
-    img: 'https://cdn.jsdelivr.net/gh/prateekrajput08/ArcadePointsCalci-jsDelivr@main/images/achievement-badges/100%20Skills.png',
-  },
-];
 
 const CAT_META: Record<ParsedBadgeCategory | 'all' | 'excluded', { label: string; color: string }> = {
   all: { label: 'All Earned', color: '#FFE066' },
@@ -418,70 +390,26 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
             </div>
           </div>
 
-          {/* Section 4: Skill Achievement Milestones */}
-          <div className="p-5 sm:p-7">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-[#F4E4FF] flex items-center justify-center shrink-0">
-                <Trophy size={18} strokeWidth={2.25} className="text-[#7E22CE]" />
-              </div>
-              <div>
-                <h2 className="font-display text-base font-extrabold text-[#161B26] leading-tight">
-                  Skill Achievements
-                </h2>
-                <p className="text-[11px] font-medium text-[#667085]">
-                  {state.skillBadges} skill badges completed
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {ACHIEVEMENT_BADGES.map((ab) => {
-                const earned = state.skillBadges >= ab.req;
-                return (
-                  <div
-                    key={ab.id}
-                    className={`rounded-2xl p-3 flex flex-col items-center text-center transition-all ${
-                      earned
-                        ? 'bg-[#F0FDF4]'
-                        : 'bg-[#F7F8FC] opacity-55 grayscale'
-                    }`}
-                  >
-                    <img
-                      src={ab.img}
-                      alt={ab.label}
-                      loading="lazy"
-                      className="w-14 h-14 object-contain mb-1.5"
-                    />
-                    <div className="font-display text-xs font-extrabold text-[#161B26]">{ab.label}</div>
-                    <div className="text-[10px] font-bold text-[#667085]">
-                      {earned ? 'Unlocked' : `${ab.req} needed`}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Section 5: ALWAYS-VISIBLE Full List of Earned Achievements, Labs, Skills & Certificates */}
+          {/* Section 4: ALWAYS-VISIBLE Full List of Earned Achievements, Labs, Skills & Certificates */}
           <div id="earned-badges" className="p-5 sm:p-7 bg-[#FAFBFF]">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#D6FBEF] flex items-center justify-center shrink-0">
-                  <BadgeCheck size={19} strokeWidth={2.25} className="text-[#047857]" />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[#D6FBEF] flex items-center justify-center shrink-0">
+                  <BadgeCheck size={20} strokeWidth={2.25} className="text-[#047857]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-display text-lg font-extrabold text-[#161B26] leading-tight">
                     Earned Achievements, Labs &amp; Certificates
                   </h2>
-                  <p className="text-[11px] font-medium text-[#667085]">
+                  <p className="text-xs font-medium text-[#667085] mt-0.5">
                     {validBadgesCount} counted
                     {profile.duplicatesRemoved > 0 ? ` · ${profile.duplicatesRemoved} duplicates filtered` : ''}
-                    {profile.excludedCount > 0 ? ` · ${profile.excludedCount} pre-2026 skipped` : ''}
+                    {profile.excludedCount > 0 ? ` · ${profile.excludedCount} not counted` : ''}
                   </p>
                 </div>
               </div>
 
-              <div className="relative w-full sm:w-64">
+              <div className="relative w-full sm:w-64 shrink-0">
                 <Search size={14} strokeWidth={2.25} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]" />
                 <input
                   type="text"
@@ -493,7 +421,7 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            <div className="flex flex-wrap gap-1.5 mb-5">
               {(Object.keys(CAT_META) as (ParsedBadgeCategory | 'all' | 'excluded')[]).map((key) => {
                 if (key !== 'all' && counts[key] === 0) return null;
                 const active = category === key;
@@ -502,7 +430,7 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
                     key={key}
                     type="button"
                     onClick={() => setCategory(key)}
-                    className={`nb-btn-sm px-3 py-1 text-xs ${
+                    className={`nb-btn-sm px-3 py-1.5 text-xs ${
                       active ? 'text-[#161B26] border-[#161B26]/25' : 'bg-white text-[#475467]'
                     }`}
                     style={active ? { backgroundColor: CAT_META[key].color } : undefined}
@@ -514,7 +442,7 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
             </div>
 
             {filteredBadges.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-3">
                 {filteredBadges.map((b, idx) => {
                   const Wrapper = b.verifyUrl ? 'a' : 'div';
                   const wrapperProps = b.verifyUrl
@@ -524,45 +452,47 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
                     <Wrapper
                       key={`${b.title}-${idx}`}
                       {...wrapperProps}
-                      className="rounded-xl border border-[#161B26]/10 bg-white p-3 flex items-start justify-between gap-2.5 hover:border-[#161B26]/25 hover:shadow-xs transition-all"
+                      className="h-full rounded-2xl border border-[#161B26]/10 bg-white p-3.5 flex items-center gap-3 hover:border-[#161B26]/25 hover:shadow-sm transition-all"
                     >
-                      <div className="min-w-0 flex items-start gap-2.5">
+                      <div className="w-12 h-12 rounded-xl bg-[#F7F8FC] border border-[#161B26]/8 flex items-center justify-center shrink-0 p-1">
                         {b.imageUrl ? (
                           <img
                             src={b.imageUrl}
                             alt={b.title}
                             loading="lazy"
                             referrerPolicy="no-referrer"
-                            className={`w-9 h-9 object-contain shrink-0 rounded-lg ${b.excluded ? 'opacity-45 grayscale' : ''}`}
+                            className={`w-full h-full object-contain ${b.excluded ? 'opacity-45 grayscale' : ''}`}
                           />
                         ) : (
                           <CheckCircle2
-                            size={16}
+                            size={20}
                             strokeWidth={2.5}
-                            className={`shrink-0 mt-1 ${b.excluded ? 'text-[#94A3B8]' : 'text-[#10B981]'}`}
+                            className={b.excluded ? 'text-[#94A3B8]' : 'text-[#10B981]'}
                           />
                         )}
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#161B26] leading-snug">
-                            {b.title}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                            <span
-                              className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase text-[#161B26]"
-                              style={{ backgroundColor: b.excluded ? '#E2E8F0' : CAT_META[b.category].color }}
-                            >
-                              {b.excluded ? 'Not Counted' : CAT_META[b.category].label}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-bold text-[#161B26] leading-snug line-clamp-2">
+                          {b.title}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                          <span
+                            className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase text-[#161B26]"
+                            style={{ backgroundColor: b.excluded ? '#E2E8F0' : CAT_META[b.category].color }}
+                          >
+                            {b.excluded ? 'Not Counted' : CAT_META[b.category].label}
+                          </span>
+                          {(b.excludeReason || b.earnedDate) && (
+                            <span className="text-[10px] font-semibold text-[#667085] whitespace-nowrap">
+                              {b.excludeReason ?? b.earnedDate}
                             </span>
-                            {(b.excludeReason || b.earnedDate) && (
-                              <span className="text-[10px] font-semibold text-[#667085]">
-                                {b.excludeReason ?? b.earnedDate}
-                              </span>
-                            )}
-                          </div>
+                          )}
                         </div>
                       </div>
+
                       <span
-                        className="shrink-0 px-2 py-0.5 rounded-full font-mono-num text-[10px] font-extrabold text-[#161B26]"
+                        className="shrink-0 self-start px-2.5 py-1 rounded-full font-mono-num text-[11px] font-extrabold text-[#161B26]"
                         style={{ backgroundColor: b.excluded ? '#E2E8F0' : '#F7F8FC' }}
                       >
                         {b.pointsLabel}
