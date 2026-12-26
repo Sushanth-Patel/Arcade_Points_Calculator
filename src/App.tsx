@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Radio, ArrowRight } from 'lucide-react';
 import { Header, type ActiveTab } from './components/Header';
 import { ProfileScanner } from './components/ProfileScanner';
 import { Scoreboard } from './components/Scoreboard';
@@ -8,6 +8,7 @@ import { CalculatorControls } from './components/CalculatorControls';
 import { FacilitatorPanel } from './components/FacilitatorPanel';
 import { GoalPlanner } from './components/GoalPlanner';
 import { SwagTiersView } from './components/SwagTiersView';
+import { UpdatesView } from './components/UpdatesView';
 import { SyllabusView } from './components/SyllabusView';
 import { GuideFaqView } from './components/GuideFaqView';
 import { Footer } from './components/Footer';
@@ -19,6 +20,11 @@ import {
   type GoalPath,
   type ParsedProfileResult,
 } from './utils/calculator';
+import {
+  formatRelativeDate,
+  loadOfficialUpdates,
+  type OfficialUpdatesPayload,
+} from './utils/officialUpdates';
 
 const STORAGE_KEY_STATE = 'arcadepop_calc_state_v1';
 const STORAGE_KEY_CHECKED = 'arcadepop_checked_badges_v1';
@@ -79,6 +85,34 @@ export function App() {
   const [state, setState] = useState<CalculatorState>(loadInitialState);
   const [checkedIds, setCheckedIds] = useState<string[]>(loadInitialChecked);
   const [toast, setToast] = useState<string | null>(null);
+  const [updates, setUpdates] = useState<OfficialUpdatesPayload | null>(null);
+  const [updatesLoading, setUpdatesLoading] = useState(false);
+
+  const refreshUpdates = useCallback(async () => {
+    setUpdatesLoading(true);
+    try {
+      const payload = await loadOfficialUpdates();
+      if (payload) setUpdates(payload);
+    } catch {
+      // Keep previous data silently if offline
+    } finally {
+      setUpdatesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadOfficialUpdates()
+      .then((payload) => {
+        if (active && payload) setUpdates(payload);
+      })
+      .catch(() => {
+        // Keep bundled fallback silently if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const score = useMemo(() => calculateScore(state), [state]);
   const prevTierRankRef = useRef<number>(TIER_RANK[score.currentTier.id] ?? 0);
@@ -111,6 +145,7 @@ export function App() {
     const titles: Record<ActiveTab, string> = {
       calculator: `ArcadePop — Google Skills Arcade ${state.season} Points Calculator`,
       tiers: `Swag Tiers & Waterfall Simulator (${state.season}) — ArcadePop`,
+      updates: `Official Google Arcade Updates (${state.season}) — ArcadePop`,
       syllabus: `Arcade Badge Catalog & Checklist (${state.season}) — ArcadePop`,
       guide: `Official Rules, Setup Guide & FAQ (${state.season}) — ArcadePop`,
     };
@@ -236,11 +271,37 @@ export function App() {
         season={state.season}
         onSeasonChange={(season) => updateState({ season })}
         totalPoints={score.totalPoints}
+        updatesCount={updates?.announcements.length ?? 0}
       />
 
       <main className="relative z-10 flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-4 pb-6">
         {activeTab === 'calculator' && (
           <div className="animate-pop-in">
+            {updates?.announcements?.[0] && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('updates')}
+                className="w-full mb-4 nb-card-sm nb-card-hover px-4 py-2.5 bg-[#C9FBE4] flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="nb-sticker px-2 py-0.5 bg-[#FFE066] text-[10px] uppercase inline-flex items-center gap-1 shrink-0">
+                    <Radio size={11} strokeWidth={2.75} className="animate-pulse" />
+                    Latest Official
+                  </span>
+                  <span className="font-display text-xs sm:text-sm font-extrabold text-[#1E1B18] truncate">
+                    {updates.announcements[0].title}
+                  </span>
+                  <span className="hidden sm:inline text-[11px] font-bold text-[#4A443D] shrink-0">
+                    · {formatRelativeDate(updates.announcements[0].createdAt)}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#1E1B18] shrink-0">
+                  All Updates
+                  <ArrowRight size={13} strokeWidth={2.75} />
+                </span>
+              </button>
+            )}
+
             <ProfileScanner
               profileUrl={state.profileUrl}
               onProfileUrlChange={(profileUrl) => updateState({ profileUrl })}
@@ -291,6 +352,15 @@ export function App() {
             season={state.season}
             onSeasonChange={(season) => updateState({ season })}
             score={score}
+            swagDrops={updates?.swagDrops ?? []}
+          />
+        )}
+
+        {activeTab === 'updates' && (
+          <UpdatesView
+            data={updates}
+            loading={updatesLoading}
+            onRefresh={refreshUpdates}
           />
         )}
 

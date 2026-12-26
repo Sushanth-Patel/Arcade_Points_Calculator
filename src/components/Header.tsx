@@ -1,9 +1,9 @@
 import React from 'react';
-import { Calculator, Gift, BookOpen, HelpCircle, Sparkles } from 'lucide-react';
+import { Calculator, Gift, BookOpen, HelpCircle, Sparkles, Radio } from 'lucide-react';
 import { ArcadeLogoMark } from './GeometricFigures';
 import type { SeasonId } from '../data/arcadeData';
 
-export type ActiveTab = 'calculator' | 'tiers' | 'syllabus' | 'guide';
+export type ActiveTab = 'calculator' | 'tiers' | 'updates' | 'syllabus' | 'guide';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -11,13 +11,15 @@ interface HeaderProps {
   season: SeasonId;
   onSeasonChange: (season: SeasonId) => void;
   totalPoints: number;
+  updatesCount?: number;
 }
 
-const NAV_ITEMS: { id: ActiveTab; label: string; icon: React.ReactNode; color: string }[] = [
+const NAV_ITEMS: { id: ActiveTab; label: string; icon: React.ReactNode; color: string; live?: boolean }[] = [
   { id: 'calculator', label: 'Calculator', icon: <Calculator size={16} strokeWidth={2.5} />, color: '#FFE066' },
   { id: 'tiers', label: 'Swag Tiers', icon: <Gift size={16} strokeWidth={2.5} />, color: '#FF8DA1' },
-  { id: 'syllabus', label: 'Syllabus', icon: <BookOpen size={16} strokeWidth={2.5} />, color: '#6EE7B7' },
-  { id: 'guide', label: 'Guide & FAQ', icon: <HelpCircle size={16} strokeWidth={2.5} />, color: '#C4B5FD' },
+  { id: 'updates', label: 'Updates', icon: <Radio size={16} strokeWidth={2.5} />, color: '#6EE7B7', live: true },
+  { id: 'syllabus', label: 'Syllabus', icon: <BookOpen size={16} strokeWidth={2.5} />, color: '#7AC4FF' },
+  { id: 'guide', label: 'Guide', icon: <HelpCircle size={16} strokeWidth={2.5} />, color: '#C4B5FD' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,6 +28,7 @@ export const Header: React.FC<HeaderProps> = ({
   season,
   onSeasonChange,
   totalPoints,
+  updatesCount = 0,
 }) => {
   return (
     <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 backdrop-blur-[2px]">
@@ -72,6 +75,9 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 {item.icon}
                 <span>{item.label}</span>
+                {item.live && updatesCount > 0 && (
+                  <span className="w-2 h-2 rounded-full bg-[#16A34A] border border-[#1E1B18]" aria-hidden="true" />
+                )}
               </button>
             );
           })}

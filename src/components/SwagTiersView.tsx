@@ -1,16 +1,23 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Waves, Sparkles, Lock, ArrowDown } from 'lucide-react';
+import { CheckCircle2, Waves, Sparkles, Lock, ArrowDown, ExternalLink, Radio } from 'lucide-react';
 import { SEASONS, type SeasonId } from '../data/arcadeData';
 import type { ScoreBreakdown } from '../utils/calculator';
+import type { OfficialAnnouncement } from '../utils/officialUpdates';
 import { SwagIllustration } from './GeometricFigures';
 
 interface SwagTiersViewProps {
   season: SeasonId;
   onSeasonChange: (season: SeasonId) => void;
   score: ScoreBreakdown;
+  swagDrops?: OfficialAnnouncement[];
 }
 
-export const SwagTiersView: React.FC<SwagTiersViewProps> = ({ season, onSeasonChange, score }) => {
+export const SwagTiersView: React.FC<SwagTiersViewProps> = ({
+  season,
+  onSeasonChange,
+  score,
+  swagDrops = [],
+}) => {
   const [legendClaimed, setLegendClaimed] = useState(1450);
   const seasonConfig = SEASONS[season];
   const legendCap = 2500;
@@ -213,6 +220,62 @@ export const SwagTiersView: React.FC<SwagTiersViewProps> = ({ season, onSeasonCh
           </div>
         </div>
       </div>
+
+      {/* Auto-Synced Official Swag Drops from Google Developer Forums */}
+      {swagDrops.length > 0 && (
+        <section className="nb-card p-5 sm:p-6 bg-[#FFF6E0]">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span className="nb-sticker inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#6EE7B7] text-[10px] uppercase mb-1.5">
+                <Radio size={11} strokeWidth={2.75} className="animate-pulse" />
+                Live from discuss.google.dev
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
+                Latest Official Swag Drops
+              </h2>
+            </div>
+            <span className="text-xs font-bold text-[#70685E]">
+              Auto-updates whenever Google posts a new Swag Drop
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {swagDrops.slice(0, 6).map((drop) => (
+              <a
+                key={drop.id}
+                href={drop.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nb-card-sm nb-card-hover overflow-hidden bg-white flex flex-col justify-between"
+              >
+                {drop.imageUrl && (
+                  <div className="border-b-2 border-[#1E1B18] bg-[#FFFDF7]">
+                    <img
+                      src={drop.imageUrl}
+                      alt={drop.title}
+                      loading="lazy"
+                      className="w-full h-40 object-cover block"
+                    />
+                  </div>
+                )}
+                <div className="p-3.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-display text-sm font-extrabold text-[#1E1B18] truncate">
+                      {drop.title.replace(/^Swag Drop:\s*/i, '')}
+                    </div>
+                    {drop.tierTags.length > 0 && (
+                      <div className="text-[11px] font-bold text-[#70685E]">
+                        {drop.tierTags.join(' · ')}
+                      </div>
+                    )}
+                  </div>
+                  <ExternalLink size={14} strokeWidth={2.5} className="shrink-0 text-[#1E1B18]" />
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Season Comparison Table */}
       <div className="nb-card p-5 sm:p-6 bg-white overflow-x-auto">

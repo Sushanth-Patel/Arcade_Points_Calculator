@@ -1,0 +1,437 @@
+{
+  "lastSyncedAt": "2026-12-26T11:50:56.745Z",
+  "latestPostDate": "2026-12-21T15:17:13.988Z",
+  "sourceLabel": "Official Google Developer Forums (discuss.google.dev)",
+  "sourceUrl": "https://discuss.google.dev/c/172",
+  "syncIntervalHours": 6,
+  "announcements": [
+    {
+      "id": 425114,
+      "title": "Swag Drop: Arcade Sticker Packs",
+      "excerpt": "You can’t close out a Google Skills Arcade season without something new for your laptop lid—and this time, we’re throwing in something for your desk too. Meet the Arcade Sticker Packs and the Arcade Pen Set. Each A4 sheet brings together 11…",
+      "url": "https://discuss.google.dev/t/swag-drop-arcade-sticker-packs/425114",
+      "createdAt": "2026-12-21T15:17:13.988Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger",
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/5/3/b/53b3ca39319b486970a0d811c064d8835437843f.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 7011
+    },
+    {
+      "id": 424245,
+      "title": "Agents for Impact: Digital AI Arena + Hackathon",
+      "excerpt": "Agents for Impact is wrapping up its in-person hackathon tour with a global virtual showcase and a worldwide digital hackathon. Whether you want to watch or build, there’s a spot for you this January. 1. Watch & Vote …",
+      "url": "https://discuss.google.dev/t/agents-for-impact-digital-ai-arena-hackathon/424245",
+      "createdAt": "2026-12-17T15:05:25.387Z",
+      "category": "Build-a-thon & AI",
+      "tierTags": [],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/c/c/0/cc0fa046159ef06b9dcf0f0484146b258f506b92.png",
+      "author": "aparisal",
+      "pinned": true,
+      "views": 668
+    },
+    {
+      "id": 422341,
+      "title": "The Arcade Build-a-thon Giveaway",
+      "excerpt": "The Google Skills Arcade 2026 season is almost over. If you’re staring at your profile right now, counting every single point and wondering if you’ll actually qualify for swags in time, take a breath. We want you guys to finish this season …",
+      "url": "https://discuss.google.dev/t/the-arcade-build-a-thon-giveaway/422341",
+      "createdAt": "2026-12-11T16:24:59.001Z",
+      "category": "Build-a-thon & AI",
+      "tierTags": [
+        "Trooper",
+        "Ranger",
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/5/5/b/55b57f59dc1afdb081de1b3f2e9dc1ed0e8080a3_2_1024x576.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 15880
+    },
+    {
+      "id": 422340,
+      "title": "The Arcade Build-a-thon FAQs",
+      "excerpt": "A lot of people have already jumped into building their AI agents with the Arcade Build-a-thon and sharing questions along the way, so we put together everything you need to know to get through the event smoothly and avoid the common snags:…",
+      "url": "https://discuss.google.dev/t/the-arcade-build-a-thon-faqs/422340",
+      "createdAt": "2026-12-11T16:23:01.035Z",
+      "category": "Build-a-thon & AI",
+      "tierTags": [],
+      "imageUrl": null,
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 1250
+    },
+    {
+      "id": 421866,
+      "title": "Swag Drop: The Arcade Smart GaN Charger",
+      "excerpt": "A charger with a screen? Yes—and once you see your real-time wattage and temperature live on the brick, it’s hard to go back. Meet The Arcade Smart GaN Charger , an Arcade Legend Tier exclusive built to deliver 45W of smart, cool-running po…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-smart-gan-charger/421866",
+      "createdAt": "2026-12-10T10:49:33.070Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/7/f/e7f092b1233f9f9c05ab08ef9dbda97778cfc413.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 7604
+    },
+    {
+      "id": 417386,
+      "title": "Swag Drop: The Arcade Polo T-Shirt",
+      "excerpt": "You asked for it, so we brought it back. By popular community demand, the classic Arcade Polo T-Shirt has returned to the Arcade Prize Counter. If you’ve put in the hours to reach the Arcade Trooper or Arcade Ranger tier, this one’s unlocke…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-polo-t-shirt/417386",
+      "createdAt": "2026-11-26T09:09:03.352Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/6/7/d/67d9da482a5ba8269df4d7c490a3ac65241ff7cf.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6211
+    },
+    {
+      "id": 416349,
+      "title": "Arcade Build-a-thon: Deploy Your AI Agent",
+      "excerpt": "We are getting really close to the end of the Google Skills Arcade 2026 season, and honestly, it’s the best time to make one final push so you can finish the year on a massive high. With how fast AI is moving right now, it is super easy to …",
+      "url": "https://discuss.google.dev/t/arcade-build-a-thon-deploy-your-ai-agent/416349",
+      "createdAt": "2026-11-23T11:05:24.465Z",
+      "category": "Facilitator",
+      "tierTags": [
+        "Trooper",
+        "Ranger",
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/0/a003d08addca650cc39c75d492428ebe5090c4f6.png",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 2480
+    },
+    {
+      "id": 415111,
+      "title": "The Google Skills Arcade Has A New Address!",
+      "excerpt": "Hey everyone! If you have the Google Skills Arcade bookmarked in your browser, it is time for a quick update— we have moved to a new web address! Whether you are halfway through November games, collecting Skill Badges, or keeping an eye out…",
+      "url": "https://discuss.google.dev/t/the-google-skills-arcade-has-a-new-address/415111",
+      "createdAt": "2026-11-18T16:40:23.943Z",
+      "category": "Tiers & Rules",
+      "tierTags": [],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/a/a0afe7331c56f047649c83b2ef7208bc77d92b90.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 1334
+    },
+    {
+      "id": 413540,
+      "title": "Swag Drop: The Arcade Vacuum Tumbler",
+      "excerpt": "Some status updates and rewards mean more than just a box arriving at your door—they’re a quiet nod to the fact that someone noticed the late nights, the heavy lifting, and the dedication you bring to this community. To celebrate our Champi…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-vacuum-tumbler/413540",
+      "createdAt": "2026-11-13T18:11:36.284Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/3/b/9/3b9a15d8be3062b9f8a248a07ff4c76cd2bce713.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 8170
+    },
+    {
+      "id": 411969,
+      "title": "Swag Drop: The Arcade TechPack",
+      "excerpt": "High performance isn’t just about how you write code—it’s how you move between ideas, workspaces, and time zones. When your setup is dialled in, context switching feels effortless, friction disappears, and you stay focused on what actually …",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-techpack/411969",
+      "createdAt": "2026-11-08T04:02:57.261Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/4/6/b/46bc2a799b8ad6f88d9a85dc67bc6719442e8f33.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 8487
+    },
+    {
+      "id": 410531,
+      "title": "Swag Drop: The Arcade LumiSnap Magnetic Fill Light",
+      "excerpt": "“You build in silence while the city sleeps, Collecting victories the leaderboard keeps. When it’s time to show what you designed, Don’t leave your brilliance hidden behind.” When you reach the top of the leaderboard, every frame should mat…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-lumisnap-magnetic-fill-light/410531",
+      "createdAt": "2026-11-03T08:42:54.296Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/9/1/e9120cb45a31b91d976db2cdc4cadb946ea675a0.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6953
+    },
+    {
+      "id": 407455,
+      "title": "Swag Drop: The Arcade Magic Mug",
+      "excerpt": "Picture this: It’s 7:00 AM on a crisp morning. You pad into the kitchen, wrapped in your favorite hoodie, watching the steam rise off a freshly brewed pour-over. You wrap your hands around a warm, perfectly weighted mug—the kind that just f…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-magic-mug/407455",
+      "createdAt": "2026-10-23T04:07:40.076Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/2/2/b/22b7a2ac687639f64d04814af4c83e172cfb2559.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6309
+    },
+    {
+      "id": 405316,
+      "title": "Swag Drop: The Arcade Travel Bottle",
+      "excerpt": "If you’ve spent any time working from an airport gate, a crowded coffee shop, or your morning commute, you already know the pain: you’re trying to grab a quick sip of water or coffee, only to realize your bottle is leaking all over your bac…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-travel-bottle/405316",
+      "createdAt": "2026-10-16T10:03:45.321Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/8/b/1/8b1605e269e35c0d327d7fdcb73b1ac6ff5f7a78.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6712
+    },
+    {
+      "id": 403522,
+      "title": "Swag Drop: The Arcade PopUp Pro",
+      "excerpt": "If you’ve spent any time working from an airport gate, a crowded coffee shop, or your morning commute, you already know the pain: you need one specific cable, and it’s either buried at the bottom of your bag or sitting on your desk at home.…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-popup-pro/403522",
+      "createdAt": "2026-10-12T06:31:43.015Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/b/9/a/b9a415d139fc73264ef112d2daeedb1fddd718ce.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 11638
+    },
+    {
+      "id": 402709,
+      "title": "Riding the Waterfall in the Cloud!",
+      "excerpt": "Hey everyone, We see you! The hustle across the 2026 Google Skills Arcade season right now is unbelievable. Challenges and games are getting knocked out, badges are rolling in, and the Prize Tiers numbers are moving fast. With all that exci…",
+      "url": "https://discuss.google.dev/t/riding-the-waterfall-in-the-cloud/402709",
+      "createdAt": "2026-10-08T16:20:42.068Z",
+      "category": "Facilitator",
+      "tierTags": [
+        "Trooper",
+        "Ranger",
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/e/a/0/ea0c724a9754df5a4c55bb67d0ef9982261c1b4f_2_1024x558.jpeg",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 4403
+    },
+    {
+      "id": 402706,
+      "title": "InFocus This Week: Google Skills Arcade October 2026",
+      "excerpt": "October is here, and we’re dealing with the real scares: mysterious production bugs and phantom memory leaks. If you want to spend the spooky season exorcising your worst cloud nightmares instead of getting haunted by broken builds, we’ve g…",
+      "url": "https://discuss.google.dev/t/infocus-this-week-google-skills-arcade-october-2026/402706",
+      "createdAt": "2026-10-08T16:17:55.627Z",
+      "category": "Tiers & Rules",
+      "tierTags": [],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/e/c/7/ec7467e55032721f5d2f9cc60c3035b41623df59_2_1024x576.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 3312
+    }
+  ],
+  "swagDrops": [
+    {
+      "id": 425114,
+      "title": "Swag Drop: Arcade Sticker Packs",
+      "excerpt": "You can’t close out a Google Skills Arcade season without something new for your laptop lid—and this time, we’re throwing in something for your desk too. Meet the Arcade Sticker Packs and the Arcade Pen Set. Each A4 sheet brings together 11…",
+      "url": "https://discuss.google.dev/t/swag-drop-arcade-sticker-packs/425114",
+      "createdAt": "2026-12-21T15:17:13.988Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger",
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/5/3/b/53b3ca39319b486970a0d811c064d8835437843f.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 7011
+    },
+    {
+      "id": 421866,
+      "title": "Swag Drop: The Arcade Smart GaN Charger",
+      "excerpt": "A charger with a screen? Yes—and once you see your real-time wattage and temperature live on the brick, it’s hard to go back. Meet The Arcade Smart GaN Charger , an Arcade Legend Tier exclusive built to deliver 45W of smart, cool-running po…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-smart-gan-charger/421866",
+      "createdAt": "2026-12-10T10:49:33.070Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/7/f/e7f092b1233f9f9c05ab08ef9dbda97778cfc413.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 7604
+    },
+    {
+      "id": 417386,
+      "title": "Swag Drop: The Arcade Polo T-Shirt",
+      "excerpt": "You asked for it, so we brought it back. By popular community demand, the classic Arcade Polo T-Shirt has returned to the Arcade Prize Counter. If you’ve put in the hours to reach the Arcade Trooper or Arcade Ranger tier, this one’s unlocke…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-polo-t-shirt/417386",
+      "createdAt": "2026-11-26T09:09:03.352Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/6/7/d/67d9da482a5ba8269df4d7c490a3ac65241ff7cf.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6211
+    },
+    {
+      "id": 413540,
+      "title": "Swag Drop: The Arcade Vacuum Tumbler",
+      "excerpt": "Some status updates and rewards mean more than just a box arriving at your door—they’re a quiet nod to the fact that someone noticed the late nights, the heavy lifting, and the dedication you bring to this community. To celebrate our Champi…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-vacuum-tumbler/413540",
+      "createdAt": "2026-11-13T18:11:36.284Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/3/b/9/3b9a15d8be3062b9f8a248a07ff4c76cd2bce713.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 8170
+    },
+    {
+      "id": 411969,
+      "title": "Swag Drop: The Arcade TechPack",
+      "excerpt": "High performance isn’t just about how you write code—it’s how you move between ideas, workspaces, and time zones. When your setup is dialled in, context switching feels effortless, friction disappears, and you stay focused on what actually …",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-techpack/411969",
+      "createdAt": "2026-11-08T04:02:57.261Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/4/6/b/46bc2a799b8ad6f88d9a85dc67bc6719442e8f33.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 8487
+    },
+    {
+      "id": 410531,
+      "title": "Swag Drop: The Arcade LumiSnap Magnetic Fill Light",
+      "excerpt": "“You build in silence while the city sleeps, Collecting victories the leaderboard keeps. When it’s time to show what you designed, Don’t leave your brilliance hidden behind.” When you reach the top of the leaderboard, every frame should mat…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-lumisnap-magnetic-fill-light/410531",
+      "createdAt": "2026-11-03T08:42:54.296Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/9/1/e9120cb45a31b91d976db2cdc4cadb946ea675a0.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6953
+    },
+    {
+      "id": 407455,
+      "title": "Swag Drop: The Arcade Magic Mug",
+      "excerpt": "Picture this: It’s 7:00 AM on a crisp morning. You pad into the kitchen, wrapped in your favorite hoodie, watching the steam rise off a freshly brewed pour-over. You wrap your hands around a warm, perfectly weighted mug—the kind that just f…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-magic-mug/407455",
+      "createdAt": "2026-10-23T04:07:40.076Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/2/2/b/22b7a2ac687639f64d04814af4c83e172cfb2559.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6309
+    },
+    {
+      "id": 405316,
+      "title": "Swag Drop: The Arcade Travel Bottle",
+      "excerpt": "If you’ve spent any time working from an airport gate, a crowded coffee shop, or your morning commute, you already know the pain: you’re trying to grab a quick sip of water or coffee, only to realize your bottle is leaking all over your bac…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-travel-bottle/405316",
+      "createdAt": "2026-10-16T10:03:45.321Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Trooper",
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/8/b/1/8b1605e269e35c0d327d7fdcb73b1ac6ff5f7a78.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 6712
+    },
+    {
+      "id": 403522,
+      "title": "Swag Drop: The Arcade PopUp Pro",
+      "excerpt": "If you’ve spent any time working from an airport gate, a crowded coffee shop, or your morning commute, you already know the pain: you need one specific cable, and it’s either buried at the bottom of your bag or sitting on your desk at home.…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-popup-pro/403522",
+      "createdAt": "2026-10-12T06:31:43.015Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Champion",
+        "Legend"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/b/9/a/b9a415d139fc73264ef112d2daeedb1fddd718ce.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 11638
+    }
+  ],
+  "siteChecks": [
+    {
+      "id": "forum",
+      "label": "Google Skills Arcade Forum",
+      "url": "https://discuss.google.dev/c/172",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "arcade",
+      "label": "Official Arcade Portal",
+      "url": "https://go.cloudskillsboost.google/arcade",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "facilitator",
+      "label": "Facilitator Portal",
+      "url": "https://rsvp.withgoogle.com/events/arcade-facilitator/home",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "skills",
+      "label": "Google Skills",
+      "url": "https://www.skills.google/",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

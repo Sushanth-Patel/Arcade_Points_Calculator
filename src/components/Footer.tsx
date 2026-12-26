@@ -29,8 +29,9 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => (
             [
               ['calculator', 'Calculator'],
               ['tiers', 'Swag Tiers'],
+              ['updates', 'Updates'],
               ['syllabus', 'Syllabus'],
-              ['guide', 'Guide & FAQ'],
+              ['guide', 'Guide'],
             ] as [ActiveTab, string][]
           ).map(([id, label]) => (
             <button

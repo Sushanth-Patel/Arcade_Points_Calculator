@@ -1,0 +1,73 @@
+name: Auto-Sync Official Google Arcade Updates
+
+on:
+  schedule:
+    # Runs automatically every 6 hours (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "arcade-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit_step.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Fetch latest official Google Arcade news & swag drops
+        run: node scripts/sync-official-updates.mjs
+
+      - name: Commit & push only if new official updates arrived
+        id: commit_step
+        run: |
+          if git diff --quiet public/data/official-updates.json public/sitemap.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new official Arcade updates."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/official-updates.json public/sitemap.xml
+            git commit -m "chore(sync): auto-update official Google Skills Arcade news & swag drops"
+            git push origin main
+          fi
+
+      - name: Rebuild GitHub Pages bundle when updated
+        if: steps.commit_step.outputs.changed == 'true'
+        run: npm ci && npm run build
+
+      - name: Upload Pages artifact
+        if: steps.commit_step.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy updated site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
