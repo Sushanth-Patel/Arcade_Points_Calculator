@@ -238,6 +238,8 @@ export interface ParsedBadgeItem {
   pointsValue: number;
   pointsLabel: string;
   earnedDate?: string | null;
+  imageUrl?: string | null;
+  verifyUrl?: string | null;
   excluded?: boolean;
   excludeReason?: string;
 }
@@ -282,7 +284,7 @@ export function classifyBadgeTitle(title: string): {
     return { category: 'trivia', pointsValue: 1, pointsLabel: '1 pt' };
   }
   if (
-    /\blevel\s*[1-3]\b|arcade\s*(base\s*camp|trail|certification|hero|diurnal|adventure|sprint|cup|arena|finish)|work meets play|future ready|prompt arcade|cloud hero|the arcade|google cloud arcade/i.test(
+    /\b(arcade\s+(adventure|voyage|base\s*camp|trail|certification|hero|diurnal|sprint|cup|arena|finish)|level\s*[1-3]\b|work meets play|future ready|prompt arcade|cloud hero|logic log|skill up summer|the arcade|google cloud arcade)\b/i.test(
       title
     )
   ) {

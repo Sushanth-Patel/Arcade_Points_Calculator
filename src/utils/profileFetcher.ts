@@ -1,4 +1,10 @@
-import { parseProfileText, type ParsedProfileResult } from './calculator';
+import {
+  classifyBadgeTitle,
+  parseProfileText,
+  type ParsedBadgeCategory,
+  type ParsedBadgeItem,
+  type ParsedProfileResult,
+} from './calculator';
 
 export interface LiveFetchResult extends ParsedProfileResult {
   profileName: string;
@@ -32,212 +38,251 @@ export function normalizePublicProfileUrl(rawUrl: string): string | null {
   }
 }
 
-function isLikelyAvatarUrl(url: string): boolean {
-  const u = url.toLowerCase();
-  if (!u.startsWith('http')) return false;
-  // Ignore Google Skills badge thumbnails and generic icons
-  if (u.includes('badge') || u.includes('logo') || u.includes('favicon') || u.includes('.svg')) return false;
-  return (
-    u.includes('googleusercontent.com') ||
-    u.includes('avatars.githubusercontent.com') ||
-    u.includes('gravatar.com') ||
-    (u.includes('cdn.qwiklabs.com') && (u.includes('avatar') || u.includes('profile')))
-  );
+function classifyBadgeWithModal(
+  title: string,
+  modalText: string
+): { category: ParsedBadgeCategory; pointsValue: number; pointsLabel: string; notArcade?: boolean } {
+  const t = title.trim();
+  const m = modalText.toLowerCase();
+
+  if (/\bgear\b|first ai agent/i.test(t)) {
+    return { category: 'gear', pointsValue: 0, pointsLabel: 'GEAR' };
+  }
+
+  if (/\btrivia\b/i.test(t)) {
+    return { category: 'trivia', pointsValue: 1, pointsLabel: '1 pt' };
+  }
+
+  // Official Google Skills Arcade game titles (including seasonal monthly games)
+  if (
+    /\b(arcade\s+(adventure|voyage|base\s*camp|trail|certification|hero|diurnal|sprint|cup|arena|finish)|level\s*[1-3]\b|work meets play|future ready|prompt arcade|cloud hero|logic log|skill up summer|the arcade)\b/i.test(
+      t
+    )
+  ) {
+    return { category: 'game', pointsValue: 1, pointsLabel: '1 pt' };
+  }
+
+  // If Google's official modal description is present, trust it first!
+  if (m.length > 20) {
+    if (/\bskill badge\b/i.test(m)) {
+      return { category: 'skill', pointsValue: 0.5, pointsLabel: '0.5 pt' };
+    }
+    if (/\b(in this adventure|arcade game|this trivia|challenge labs thrown into|season to build)\b/i.test(m)) {
+      return { category: 'game', pointsValue: 1, pointsLabel: '1 pt' };
+    }
+    if (/\blab[-\s]?free\b|special\s*event/i.test(t)) {
+      return { category: 'special', pointsValue: 1, pointsLabel: '1 pt' };
+    }
+    // Non-skill regular completion courses / exam study guides do NOT count for Arcade points
+    return { category: 'special', pointsValue: 0, pointsLabel: '0 pt', notArcade: true };
+  }
+
+  return classifyBadgeTitle(t);
 }
 
-function extractMetadataFromText(content: string): {
+function parseGoogleSkillsHtml(html: string, targetYear = 2026): {
   profileName: string;
   memberSince: string | null;
   league: string | null;
   avatarUrl: string | null;
-  badgeText: string;
-} {
-  let profileName = 'Google Skills Learner';
-  let memberSince: string | null = null;
-  let league: string | null = null;
+  parsed: ParsedProfileResult;
+} | null {
+  if (!/profile-badge|ql-avatar|ql-display-small/i.test(html)) {
+    return null;
+  }
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+
+  // Name
+  const nameEl =
+    doc.querySelector('h1.ql-display-small') ||
+    doc.querySelector('h1') ||
+    doc.querySelector('.profile-header h2');
+  const profileName = nameEl?.textContent?.replace(/\s+/g, ' ').trim() || 'Google Skills Learner';
+
+  // Exact profile avatar (<ql-avatar src="..."> first!)
   let avatarUrl: string | null = null;
-  let badgeText = content;
-
-  const leagueRegex = /\b(Bronze|Silver|Gold|Diamond|Platinum|Emerald)\s+League\b/i;
-
-  if (/<html[\s\S]*>|<!doctype/i.test(content) || /class="[^"]*profile-badge/i.test(content)) {
-    try {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(content, 'text/html');
-      const nameNode =
-        doc.querySelector('h1.ql-display-small') ||
-        doc.querySelector('h1') ||
-        doc.querySelector('.profile-header h2');
-      if (nameNode?.textContent?.trim()) {
-        profileName = nameNode.textContent.replace(/\s+/g, ' ').trim();
-      }
-
-      const bodyText = doc.body.textContent || '';
-      const memberMatch = bodyText.match(/Member since\s+(\d{4})/i);
-      if (memberMatch) memberSince = memberMatch[1];
-
-      const leagueMatch = bodyText.match(leagueRegex);
-      if (leagueMatch) league = `${leagueMatch[1]} League`;
-
-      // Try <ql-avatar> web component attribute first
-      const qlAvatar = doc.querySelector('ql-avatar');
-      const qlImg = qlAvatar?.getAttribute('src') || qlAvatar?.getAttribute('image') || '';
-      if (qlImg && qlImg.startsWith('http')) {
-        avatarUrl = qlImg;
-      }
-
-      // Try <img> tags matching profile avatar patterns
-      if (!avatarUrl) {
-        const imgs = Array.from(doc.querySelectorAll('img'));
-        for (const img of imgs) {
-          const src = img.getAttribute('src') || '';
-          const alt = img.getAttribute('alt') || '';
-          if (/avatar|profile/i.test(alt) && src.startsWith('http') && !src.includes('logo')) {
-            avatarUrl = src;
-            break;
-          }
-          if (isLikelyAvatarUrl(src)) {
-            avatarUrl = src;
-            break;
-          }
-        }
-      }
-
-      // Try og:image fallback if it looks like a user avatar
-      if (!avatarUrl) {
-        const ogImg = doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '';
-        if (isLikelyAvatarUrl(ogImg)) avatarUrl = ogImg;
-      }
-
-      // Extract structured badge cards WITH earned dates!
-      const badgeNodes = doc.querySelectorAll('.profile-badge');
-      if (badgeNodes.length > 0) {
-        const lines: string[] = [];
-        badgeNodes.forEach((node) => {
-          const titleEl = node.querySelector('.ql-title-medium, h3, h4, span');
-          const txt = titleEl?.textContent?.replace(/\s+/g, ' ').trim() || '';
-          const dateMatch = node.textContent?.match(/Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/i);
-          if (txt.length >= 5) {
-            lines.push(dateMatch?.[1] ? `${txt} || Earned ${dateMatch[1]}` : txt);
-          }
-        });
-        if (lines.length > 0) badgeText = lines.join('\n');
-      }
-    } catch {
-      // Fall through to markdown parser
-    }
-  } else {
-    // Markdown parser (from Jina Reader)
-    const titleMatch = content.match(/^Title:\s*(.+?)\s*\|\s*Google/im);
-    if (titleMatch?.[1]) {
-      profileName = titleMatch[1].trim();
-    } else {
-      const h1Match = content.match(/^#\s+([^\n]+)/m);
-      if (h1Match?.[1] && !/google skills|sign in|404/i.test(h1Match[1])) {
-        profileName = h1Match[1].trim();
-      }
-    }
-
-    const memberMatch = content.match(/Member since\s+(\d{4})/i);
-    if (memberMatch) memberSince = memberMatch[1];
-
-    const leagueMatch = content.match(leagueRegex);
-    if (leagueMatch) league = `${leagueMatch[1]} League`;
-
-    // Extract avatar URL from ANY markdown image matching Google avatar CDNs
-    const allImgs = Array.from(content.matchAll(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/gi));
-    for (const match of allImgs) {
-      const alt = match[1] || '';
-      const src = match[2] || '';
-      if (isLikelyAvatarUrl(src) || (/avatar|profile/i.test(alt) && !src.includes('badge') && !src.includes('logo'))) {
-        avatarUrl = src;
-        break;
-      }
-    }
-
-    // Parse badge titles AND nearby "Earned Mon DD, YYYY" dates cleanly
-    const lines = content.split(/\r?\n/);
-    const extractedBadges: string[] = [];
-    let inMarkdownBody = false;
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (/^Markdown Content:/i.test(line)) {
-        inMarkdownBody = true;
-        continue;
-      }
-      if (!inMarkdownBody && /^Title:|^URL Source:|^Final URL:/i.test(line)) continue;
-      if (!line) continue;
-
-      if (
-        /^(skip to|sign in|refresh page|privacy|terms|about|report abuse|cookie|member since|league|points|earned\s+|^\d+\s*(points?|pts?|badges?)$|view badge|learn more|share|profile)/i.test(
-          line
-        )
-      ) {
-        continue;
-      }
-      if (/^!\[|^\[?\d+\]?$|^[-*=]{3,}$/.test(line)) continue;
-
-      let titleCandidate: string | null = null;
-      const linkMatch = line.match(/^\[([^\]]{6,140})\]\((https?:\/\/[^)]+)\)/);
-      if (linkMatch) {
-        const label = linkMatch[1].trim();
-        const href = linkMatch[2].toLowerCase();
-        if (
-          href.includes('/public_profiles/') &&
-          (href.includes('/badges/') || href.includes('/quests/') || label.length >= 10)
-        ) {
-          titleCandidate = label;
-        }
-      } else {
-        const headingMatch = line.match(/^#{2,4}\s+(.{6,140})$/);
-        if (headingMatch) {
-          const hText = headingMatch[1].replace(/\[|\]|\([^)]*\)/g, '').trim();
-          if (
-            !/^(earned badges|skill badges|badges|certificates|achievements|404:|page not found|google skills|public profile)/i.test(
-              hText
-            )
-          ) {
-            titleCandidate = hText;
-          }
-        }
-      }
-
-      if (titleCandidate) {
-        // Look ahead up to 3 lines for "Earned Mon DD, YYYY"
-        let earnedDate: string | null = null;
-        for (let k = 1; k <= 3 && i + k < lines.length; k++) {
-          const dMatch = lines[i + k].match(/Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/i);
-          if (dMatch?.[1]) {
-            earnedDate = dMatch[1];
-            break;
-          }
-        }
-        extractedBadges.push(earnedDate ? `${titleCandidate} || Earned ${earnedDate}` : titleCandidate);
-      }
-    }
-
-    if (extractedBadges.length > 0) {
-      badgeText = extractedBadges.join('\n');
-    }
+  const qlAvatar = doc.querySelector('ql-avatar.profile-avatar, ql-avatar');
+  const qlSrc = qlAvatar?.getAttribute('src') || qlAvatar?.getAttribute('image') || '';
+  if (qlSrc && qlSrc.startsWith('http')) {
+    avatarUrl = qlSrc;
+  }
+  if (!avatarUrl) {
+    const imgMatch = html.match(/<ql-avatar[^>]*src="(https?:\/\/[^"]+)"/i);
+    if (imgMatch?.[1]) avatarUrl = imgMatch[1];
+  }
+  if (!avatarUrl) {
+    const gImg = Array.from(doc.querySelectorAll('img')).find((img) =>
+      /googleusercontent\.com/i.test(img.getAttribute('src') || '')
+    );
+    if (gImg?.getAttribute('src')) avatarUrl = gImg.getAttribute('src');
   }
 
-  // Upgrade tiny Google avatar thumbnails (`=s96-c` or `=s64-c`) to crisp 240px!
+  // Upgrade small avatar thumbnails to crisp 320px
   if (avatarUrl && /googleusercontent\.com/i.test(avatarUrl)) {
-    avatarUrl = avatarUrl.replace(/=s\d+-c/i, '=s240-c');
+    avatarUrl = avatarUrl.replace(/=s\d+-c/i, '=s320-c');
   }
 
-  return { profileName, memberSince, league, avatarUrl, badgeText };
+  // Member since & League
+  const bodyText = doc.body.textContent || '';
+  const memberSince = bodyText.match(/Member since\s+(\d{4})/i)?.[1] ?? null;
+  const leagueRaw =
+    doc.querySelector('.profile-league h2, h2.ql-headline-medium')?.textContent?.trim() ||
+    bodyText.match(/\b(Bronze|Silver|Gold|Diamond|Platinum|Emerald)\s+League\b/i)?.[0] ||
+    null;
+  const league = leagueRaw && /league/i.test(leagueRaw) ? leagueRaw : null;
+
+  // Map modal descriptions by ID for authoritative Google badge-type detection
+  const modalMap = new Map<string, string>();
+  doc.querySelectorAll('ql-dialog[id], [id^="public-profile-award-modal-"]').forEach((dialog) => {
+    const id = dialog.getAttribute('id');
+    if (id) {
+      modalMap.set(id, dialog.textContent?.replace(/\s+/g, ' ').trim() || '');
+    }
+  });
+
+  // Extract every real .profile-badge card
+  const badgeNodes = Array.from(doc.querySelectorAll('.profile-badge'));
+  const seen = new Set<string>();
+  let duplicatesRemoved = 0;
+  let excludedCount = 0;
+  let games = 0;
+  let trivia = 0;
+  let skillBadges = 0;
+  let specialBonus = 0;
+  let detectedGear = false;
+  const detectedTitles: string[] = [];
+  const badges: ParsedBadgeItem[] = [];
+
+  for (const node of badgeNodes) {
+    const titleEl = node.querySelector('.ql-title-medium, h3, h4');
+    const title = titleEl?.textContent?.replace(/\s+/g, ' ').trim() || '';
+    if (!title || title.length < 3) continue;
+
+    const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (seen.has(key)) {
+      duplicatesRemoved++;
+      continue;
+    }
+    seen.add(key);
+
+    const dateMatch = node.textContent?.match(/Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/i);
+    const earnedDate = dateMatch?.[1]?.replace(/\s+/g, ' ').trim() ?? null;
+    const verifyUrl = node.querySelector('a[href*="/badges/"]')?.getAttribute('href') ?? null;
+    const imageUrl = node.querySelector('img')?.getAttribute('src') ?? null;
+
+    const modalId = node.querySelector('ql-button[modal]')?.getAttribute('modal') ?? null;
+    const modalText = modalId ? modalMap.get(modalId) || '' : '';
+
+    const classified = classifyBadgeWithModal(title, modalText);
+
+    let excluded = Boolean(classified.notArcade);
+    let excludeReason = classified.notArcade ? 'Non-Arcade course' : undefined;
+
+    if (!excluded && earnedDate && classified.category !== 'gear') {
+      const year = Number(earnedDate.match(/(\d{4})/)?.[1] || 0);
+      if (year && year < targetYear) {
+        excluded = true;
+        excludeReason = `Earned ${year}`;
+      }
+    }
+
+    if (excluded) {
+      excludedCount++;
+    } else if (classified.category === 'gear') {
+      detectedGear = true;
+      detectedTitles.push(`[GEAR] ${title}`);
+    } else if (classified.category === 'trivia') {
+      trivia++;
+      detectedTitles.push(`[TRIVIA] ${title}`);
+    } else if (classified.category === 'game') {
+      games++;
+      detectedTitles.push(`[GAME] ${title}`);
+    } else if (classified.category === 'special') {
+      specialBonus++;
+      detectedTitles.push(`[SPECIAL] ${title}`);
+    } else {
+      skillBadges++;
+      detectedTitles.push(`[SKILL] ${title}`);
+    }
+
+    badges.push({
+      title,
+      category: classified.category,
+      pointsValue: excluded ? 0 : classified.pointsValue,
+      pointsLabel: excluded ? '0 pt' : classified.pointsLabel,
+      earnedDate,
+      imageUrl,
+      verifyUrl,
+      excluded,
+      excludeReason,
+    });
+  }
+
+  return {
+    profileName,
+    memberSince,
+    league,
+    avatarUrl,
+    parsed: {
+      games,
+      trivia,
+      skillBadges,
+      specialBonus,
+      duplicatesRemoved,
+      excludedCount,
+      detectedGear,
+      detectedTitles,
+      badges,
+      rawMatchesCount: badgeNodes.length,
+    },
+  };
 }
 
-async function fetchWithTimeout(url: string, timeoutMs: number): Promise<string> {
+function parseJinaMarkdownFallback(content: string): {
+  profileName: string;
+  memberSince: string | null;
+  league: string | null;
+  avatarUrl: string | null;
+  parsed: ParsedProfileResult;
+} {
+  const titleMatch = content.match(/^Title:\s*(.+?)\s*\|\s*Google/im);
+  const profileName = titleMatch?.[1]?.trim() || 'Google Skills Learner';
+  const memberSince = content.match(/Member since\s+(\d{4})/i)?.[1] ?? null;
+  const league =
+    content.match(/\b(Bronze|Silver|Gold|Diamond|Platinum|Emerald)\s+League\b/i)?.[0] ?? null;
+  const avatarMatch = content.match(/https:\/\/lh3\.googleusercontent\.com\/[^\s)"']+/i);
+  const avatarUrl = avatarMatch?.[0]?.replace(/=s\d+-c/i, '=s320-c') ?? null;
+
+  // Match Jina's exact linked badge lines: [![Image N](img)](badgeUrl) Title Earned Mon DD, YYYY
+  const badgeLineRegex =
+    /^\[!\[[^\]]*\]\((https?:\/\/[^)]+)\)\]\((https?:\/\/[^)]+\/badges\/\d+)\)\s+(.+?)\s+Earned\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})/gm;
+  const lines: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = badgeLineRegex.exec(content)) !== null) {
+    lines.push(`${m[3].trim()} || Earned ${m[4].replace(/\s+/g, ' ').trim()}`);
+  }
+
+  const parsed = parseProfileText(lines.length > 0 ? lines.join('\n') : content, 2026);
+  return { profileName, memberSince, league, avatarUrl, parsed };
+}
+
+async function fetchWithTimeout(
+  url: string,
+  timeoutMs: number,
+  extraHeaders?: Record<string, string>
+): Promise<string> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       method: 'GET',
       signal: controller.signal,
-      headers: { Accept: 'text/plain, text/html, application/json;q=0.9' },
+      headers: {
+        Accept: 'text/html, text/plain;q=0.9',
+        ...extraHeaders,
+      },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
@@ -258,7 +303,7 @@ export async function fetchPublicProfile(
   }
 
   const customProxy = import.meta.env.VITE_PROXY_URL as string | undefined;
-  const routes: { label: string; url: string; timeout: number }[] = [];
+  const routes: { label: string; url: string; timeout: number; headers?: Record<string, string> }[] = [];
 
   if (customProxy && customProxy.trim()) {
     const base = customProxy.trim().replace(/\/$/, '');
@@ -269,7 +314,14 @@ export async function fetchPublicProfile(
     });
   }
 
+  // Primary route: Jina Reader HTML mode (preserves <ql-avatar>, exact badges, modal types & dates!)
   routes.push(
+    {
+      label: 'Google Skills HTML Reader',
+      url: `https://r.jina.ai/${normalizedUrl}`,
+      timeout: 18000,
+      headers: { 'X-Return-Format': 'html' },
+    },
     {
       label: 'Google Skills Reader',
       url: `https://r.jina.ai/${normalizedUrl}`,
@@ -288,9 +340,9 @@ export async function fetchPublicProfile(
     const route = routes[i];
     try {
       onProgress?.(
-        i === 0 ? 'Connecting to your public Google Skills profile...' : 'Trying backup gateway...'
+        i === 0 ? 'Reading your public Google Skills profile...' : 'Trying backup gateway...'
       );
-      const body = await fetchWithTimeout(route.url, route.timeout);
+      const body = await fetchWithTimeout(route.url, route.timeout, route.headers);
 
       if (/404:\s*page not found|profile is private|this profile is not public/i.test(body)) {
         throw new Error(
@@ -298,35 +350,34 @@ export async function fetchPublicProfile(
         );
       }
 
-      onProgress?.('Reading earned badges, dates & profile photo...');
-      const meta = extractMetadataFromText(body);
-      const parsed = parseProfileText(meta.badgeText, 2026);
-
-      if (parsed.rawMatchesCount === 0 && !meta.profileName.includes('Learner')) {
+      onProgress?.('Matching earned badges, dates & official point rules...');
+      const htmlResult = parseGoogleSkillsHtml(body, 2026);
+      if (htmlResult && (htmlResult.parsed.rawMatchesCount > 0 || htmlResult.avatarUrl)) {
         return {
-          ...parsed,
-          profileName: meta.profileName,
-          memberSince: meta.memberSince,
-          league: meta.league,
-          avatarUrl: meta.avatarUrl,
+          ...htmlResult.parsed,
+          profileName: htmlResult.profileName,
+          memberSince: htmlResult.memberSince,
+          league: htmlResult.league,
+          avatarUrl: htmlResult.avatarUrl,
           normalizedUrl,
           sourceLabel: route.label,
         };
       }
 
-      if (parsed.rawMatchesCount === 0) {
-        throw new Error('No public badges were detected on this page yet.');
+      const mdResult = parseJinaMarkdownFallback(body);
+      if (mdResult.parsed.rawMatchesCount > 0) {
+        return {
+          ...mdResult.parsed,
+          profileName: mdResult.profileName,
+          memberSince: mdResult.memberSince,
+          league: mdResult.league,
+          avatarUrl: mdResult.avatarUrl,
+          normalizedUrl,
+          sourceLabel: route.label,
+        };
       }
 
-      return {
-        ...parsed,
-        profileName: meta.profileName,
-        memberSince: meta.memberSince,
-        league: meta.league,
-        avatarUrl: meta.avatarUrl,
-        normalizedUrl,
-        sourceLabel: route.label,
-      };
+      throw new Error('No public badges were detected on this page yet.');
     } catch (err) {
       const error = err instanceof Error ? err : new Error('Network error');
       if (/private or does not exist/i.test(error.message)) throw error;

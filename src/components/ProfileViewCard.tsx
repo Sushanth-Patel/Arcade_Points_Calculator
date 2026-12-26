@@ -515,44 +515,61 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
 
             {filteredBadges.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {filteredBadges.map((b, idx) => (
-                  <div
-                    key={`${b.title}-${idx}`}
-                    className="rounded-xl border border-[#161B26]/10 bg-white p-3.5 flex items-start justify-between gap-2.5"
-                  >
-                    <div className="min-w-0 flex items-start gap-2">
-                      <CheckCircle2
-                        size={15}
-                        strokeWidth={2.5}
-                        className={`shrink-0 mt-0.5 ${b.excluded ? 'text-[#94A3B8]' : 'text-[#10B981]'}`}
-                      />
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#161B26] leading-snug">
-                          {b.title}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                          <span
-                            className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase text-[#161B26]"
-                            style={{ backgroundColor: b.excluded ? '#E2E8F0' : CAT_META[b.category].color }}
-                          >
-                            {CAT_META[b.category].label}
-                          </span>
-                          {(b.excludeReason || b.earnedDate) && (
-                            <span className="text-[10px] font-semibold text-[#667085]">
-                              {b.excludeReason ?? b.earnedDate}
+                {filteredBadges.map((b, idx) => {
+                  const Wrapper = b.verifyUrl ? 'a' : 'div';
+                  const wrapperProps = b.verifyUrl
+                    ? { href: b.verifyUrl, target: '_blank', rel: 'noopener noreferrer' }
+                    : {};
+                  return (
+                    <Wrapper
+                      key={`${b.title}-${idx}`}
+                      {...wrapperProps}
+                      className="rounded-xl border border-[#161B26]/10 bg-white p-3 flex items-start justify-between gap-2.5 hover:border-[#161B26]/25 hover:shadow-xs transition-all"
+                    >
+                      <div className="min-w-0 flex items-start gap-2.5">
+                        {b.imageUrl ? (
+                          <img
+                            src={b.imageUrl}
+                            alt={b.title}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className={`w-9 h-9 object-contain shrink-0 rounded-lg ${b.excluded ? 'opacity-45 grayscale' : ''}`}
+                          />
+                        ) : (
+                          <CheckCircle2
+                            size={16}
+                            strokeWidth={2.5}
+                            className={`shrink-0 mt-1 ${b.excluded ? 'text-[#94A3B8]' : 'text-[#10B981]'}`}
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[#161B26] leading-snug">
+                            {b.title}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span
+                              className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase text-[#161B26]"
+                              style={{ backgroundColor: b.excluded ? '#E2E8F0' : CAT_META[b.category].color }}
+                            >
+                              {b.excluded ? 'Not Counted' : CAT_META[b.category].label}
                             </span>
-                          )}
+                            {(b.excludeReason || b.earnedDate) && (
+                              <span className="text-[10px] font-semibold text-[#667085]">
+                                {b.excludeReason ?? b.earnedDate}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <span
-                      className="shrink-0 px-2 py-0.5 rounded-full font-mono-num text-[10px] font-extrabold text-[#161B26]"
-                      style={{ backgroundColor: b.excluded ? '#E2E8F0' : '#F7F8FC' }}
-                    >
-                      {b.pointsLabel}
-                    </span>
-                  </div>
-                ))}
+                      <span
+                        className="shrink-0 px-2 py-0.5 rounded-full font-mono-num text-[10px] font-extrabold text-[#161B26]"
+                        style={{ backgroundColor: b.excluded ? '#E2E8F0' : '#F7F8FC' }}
+                      >
+                        {b.pointsLabel}
+                      </span>
+                    </Wrapper>
+                  );
+                })}
               </div>
             ) : (
               <div className="nb-dashed-box p-6 text-center text-xs font-bold text-[#667085]">
