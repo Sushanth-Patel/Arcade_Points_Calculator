@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutGrid, Radio } from 'lucide-react';
+import { Calculator, Gift, BookOpen, HelpCircle, Radio } from 'lucide-react';
 import { ArcadeLogoMark } from './GeometricFigures';
 
 export type ActiveTab = 'calculator' | 'tiers' | 'updates' | 'syllabus' | 'guide';
@@ -12,12 +12,12 @@ interface HeaderProps {
   profileName?: string | null;
 }
 
-const NAV_ITEMS: { id: ActiveTab; label: string; live?: boolean }[] = [
-  { id: 'calculator', label: 'Home' },
-  { id: 'tiers', label: 'Swags' },
-  { id: 'syllabus', label: 'Syllabus' },
-  { id: 'updates', label: 'Updates', live: true },
-  { id: 'guide', label: 'Guide' },
+const NAV_ITEMS: { id: ActiveTab; label: string; icon: React.ReactNode; color: string; live?: boolean }[] = [
+  { id: 'calculator', label: 'Calculator', icon: <Calculator size={16} strokeWidth={2.25} />, color: '#FFE066' },
+  { id: 'tiers', label: 'Swag Tiers', icon: <Gift size={16} strokeWidth={2.25} />, color: '#FFE1E7' },
+  { id: 'updates', label: 'Updates', icon: <Radio size={16} strokeWidth={2.25} />, color: '#D6FBEF', live: true },
+  { id: 'syllabus', label: 'Syllabus', icon: <BookOpen size={16} strokeWidth={2.25} />, color: '#E0F1FF' },
+  { id: 'guide', label: 'Guide', icon: <HelpCircle size={16} strokeWidth={2.25} />, color: '#F4E4FF' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -28,23 +28,31 @@ export const Header: React.FC<HeaderProps> = ({
   profileName,
 }) => {
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-4 pb-2">
-      <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
-        {/* Left Brand Pill */}
+    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+      <div className="mx-auto max-w-7xl nb-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-white/95">
+        {/* Brand */}
         <button
           type="button"
           onClick={() => onTabChange('calculator')}
-          className="inline-flex items-center gap-2.5 bg-white border border-[#161B26]/10 rounded-full pl-2 pr-4 py-1.5 shadow-[0_6px_18px_rgba(15,23,42,0.06)] cursor-pointer hover:shadow-[0_8px_22px_rgba(15,23,42,0.1)] transition-shadow"
+          className="flex items-center gap-2.5 cursor-pointer group focus:outline-none"
         >
-          <ArcadeLogoMark size={34} />
-          <span className="font-display text-sm sm:text-base font-extrabold tracking-tight text-[#161B26]">
-            Arcade Points Calculator
-          </span>
+          <ArcadeLogoMark
+            size={40}
+            className="transition-transform duration-200 group-hover:scale-105"
+          />
+          <div className="text-left leading-tight">
+            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#161B26] block">
+              Arcade Points Calculator
+            </span>
+            <span className="text-[11px] font-semibold text-[#667085]">
+              Google Skills Arcade Tracker
+            </span>
+          </div>
         </button>
 
-        {/* Center Floating White Nav Pill */}
+        {/* Nav Pills inside the single unified header bar */}
         <nav
-          className="flex items-center gap-1 bg-white border border-[#161B26]/10 rounded-full px-2 py-1.5 shadow-[0_6px_18px_rgba(15,23,42,0.06)] overflow-x-auto max-w-full"
+          className="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5"
           aria-label="Main navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -54,51 +62,39 @@ export const Header: React.FC<HeaderProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onTabChange(item.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all border ${
                   isActive
-                    ? 'bg-[#FFF4C2] text-[#161B26] border border-[#161B26]/10'
-                    : 'text-[#475467] hover:text-[#161B26] hover:bg-[#F7F8FC]'
+                    ? 'text-[#161B26] border-[#161B26]/15 shadow-xs'
+                    : 'bg-transparent border-transparent text-[#475467] hover:bg-[#F7F8FC] hover:text-[#161B26]'
                 }`}
+                style={isActive ? { backgroundColor: item.color } : undefined}
               >
-                {item.live && <Radio size={12} strokeWidth={2.5} className="text-[#16A34A]" />}
+                {item.icon}
                 <span>{item.label}</span>
                 {item.live && updatesCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-[#E11D48] text-white text-[9px] font-extrabold leading-tight">
-                    NEW
-                  </span>
+                  <span className="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Right Dark Dashboard Pill + Avatar */}
-        <div className="hidden md:flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onTabChange('calculator')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#161B26] text-white text-xs sm:text-sm font-bold shadow-[0_6px_18px_rgba(15,23,42,0.14)] cursor-pointer hover:opacity-92 transition-opacity"
-          >
-            <LayoutGrid size={15} strokeWidth={2.25} />
-            Dashboard
-          </button>
-
-          {avatarUrl && (
-            <button
-              type="button"
-              onClick={() => onTabChange('calculator')}
-              title={profileName || 'Active Profile'}
-              className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-[0_4px_12px_rgba(15,23,42,0.12)] cursor-pointer bg-[#D6FBEF]"
-            >
-              <img
-                src={avatarUrl}
-                alt={profileName || 'Profile avatar'}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </button>
-          )}
-        </div>
+        {/* Optional active avatar chip */}
+        {avatarUrl && (
+          <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-[#161B26]/10">
+            <img
+              src={avatarUrl}
+              alt={profileName || 'Profile avatar'}
+              referrerPolicy="no-referrer"
+              className="w-8 h-8 rounded-full border border-[#161B26]/15 object-cover bg-[#D6FBEF]"
+            />
+            {profileName && (
+              <span className="text-xs font-bold text-[#161B26] max-w-[110px] truncate">
+                {profileName}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

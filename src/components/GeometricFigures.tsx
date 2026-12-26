@@ -5,8 +5,8 @@ interface IconProps {
   size?: number;
 }
 
-/** Kawaii hand-drawn filled-outline doodle arcade bot logo */
-export const ArcadeLogoMark: React.FC<IconProps> = ({ className = '', size = 44 }) => (
+/** Sleek pastel cloud-star badge mark beside Arcade Points Calculator */
+export const ArcadeLogoMark: React.FC<IconProps> = ({ className = '', size = 40 }) => (
   <svg
     width={size}
     height={size}
@@ -16,37 +16,20 @@ export const ArcadeLogoMark: React.FC<IconProps> = ({ className = '', size = 44 
     className={className}
     aria-hidden="true"
   >
-    {/* Offset doodle shadow */}
-    <rect x="8" y="10" width="50" height="46" rx="18" fill="#1E1B18" />
-    {/* Soft body */}
+    <rect x="4" y="4" width="56" height="56" rx="18" fill="#161B26" />
+    {/* Soft cloud silhouette */}
     <path
-      d="M19 8 C30 6.5, 42 7, 47 9 C54 12, 56 22, 55 34 C54 45, 51 52, 43 53 C32 54.5, 20 54, 15 51 C7 48, 5 38, 6 26 C7 14, 11 9.5, 19 8 Z"
-      fill="#FFE066"
-      stroke="#1E1B18"
-      strokeWidth="3.2"
-      strokeLinejoin="round"
+      d="M21 44 C14.5 44, 10 39.5, 10.5 33.5 C11 28.5, 15 25, 20 25 C21.5 17.5, 27.5 13, 35 14 C41.5 14.8, 46 19, 47.5 24.5 C51.5 24.5, 55 28, 55 33.5 C55 39.5, 50.5 44, 44 44 Z"
+      fill="#7AC4FF"
     />
-    {/* Little bunny/antenna ears */}
-    <path d="M22 8 C21 2.5, 26 2.5, 27 7.5" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M38 7.5 C39 2.5, 44 2.5, 43 8.5" fill="#7AC4FF" stroke="#1E1B18" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-    {/* Kawaii screen face */}
-    <rect x="14" y="16" width="33" height="20" rx="9" fill="#CFEAFF" stroke="#1E1B18" strokeWidth="2.8" />
-    {/* Cute glossy eyes */}
-    <circle cx="24" cy="25.5" r="3" fill="#1E1B18" />
-    <circle cx="23" cy="24.3" r="1" fill="#FFFFFF" />
-    <circle cx="37" cy="25.5" r="3" fill="#1E1B18" />
-    <circle cx="36" cy="24.3" r="1" fill="#FFFFFF" />
-    {/* Rosy blush cheeks */}
-    <ellipse cx="19.5" cy="29.5" rx="2.8" ry="1.6" fill="#FF8DA1" opacity="0.85" />
-    <ellipse cx="41.5" cy="29.5" rx="2.8" ry="1.6" fill="#FF8DA1" opacity="0.85" />
-    {/* Tiny happy cat smile */}
-    <path d="M27.5 29.2 Q30.5 32.5 33.5 29.2" stroke="#1E1B18" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-    {/* Doodle buttons */}
-    <circle cx="21" cy="44" r="4.2" fill="#FF8DA1" stroke="#1E1B18" strokeWidth="2.5" />
-    <circle cx="32" cy="44" r="4.2" fill="#6EE7B7" stroke="#1E1B18" strokeWidth="2.5" />
-    <path d="M40.5 40.5 L45 43.5 L40.5 47 Z" fill="#C4B5FD" stroke="#1E1B18" strokeWidth="2.3" strokeLinejoin="round" />
-    {/* Tiny hand-drawn twinkle */}
-    <path d="M55 8 L56.5 11.5 L60 13 L56.5 14.5 L55 18 L53.5 14.5 L50 13 L53.5 11.5 Z" fill="#FFE066" stroke="#1E1B18" strokeWidth="1.8" strokeLinejoin="round" />
+    {/* Crisp sparkle star center */}
+    <path
+      d="M32 19 L35.2 27.5 L44 30.2 L35.2 33 L32 41.5 L28.8 33 L20 30.2 L28.8 27.5 Z"
+      fill="#FFE066"
+    />
+    {/* Playful accent dot */}
+    <circle cx="48" cy="18" r="4.5" fill="#2CE5AC" />
+    <circle cx="17" cy="48" r="3" fill="#FF8DA1" />
   </svg>
 );
 

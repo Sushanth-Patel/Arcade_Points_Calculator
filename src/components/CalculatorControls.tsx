@@ -112,7 +112,7 @@ export const CalculatorControls: React.FC<CalculatorControlsProps> = ({
   onChange,
 }) => {
   return (
-    <div className="nb-card p-5 sm:p-6 bg-white">
+    <div>
       <div className="mb-4">
         <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
           Badge Counters
