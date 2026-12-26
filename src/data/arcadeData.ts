@@ -75,7 +75,26 @@ export const OFFICIAL_LINKS = [
   { label: 'Google Dev Forums', href: 'https://discuss.google.dev/' },
 ];
 
-const asset = (relPath: string) => `${import.meta.env.BASE_URL}${relPath.replace(/^\//, '')}`;
+const JSDELIVR_SWAGS =
+  'https://cdn.jsdelivr.net/gh/prateekrajput08/ArcadePointsCalci-jsDelivr@main/images/swags';
+
+const swagUrl = (file: string) => `${JSDELIVR_SWAGS}/${encodeURIComponent(file)}`;
+
+export const OFFICIAL_SWAG_ITEMS = [
+  { name: 'Arcade Trooper Pack', tier: 'Trooper', image: swagUrl('arcade-trooper.png') },
+  { name: 'The Arcade Magic Mug', tier: 'Trooper · Ranger', image: swagUrl('The Arcade Magic Mug.png') },
+  { name: 'The Arcade Travel Bottle', tier: 'Trooper · Ranger', image: swagUrl('The Arcade Travel Bottle.png') },
+  { name: 'The Arcade Polo T-Shirt', tier: 'Trooper · Ranger', image: swagUrl('The Arcade Polo T-Shirt.png') },
+  { name: 'The Arcade Vacuum Tumbler', tier: 'Ranger', image: swagUrl('The Arcade Vacuum Tumbler.png') },
+  { name: 'The Arcade Backpack', tier: 'Ranger · Champion', image: swagUrl('The Arcade Backpack.png') },
+  { name: 'The Arcade Weather-Shield Jacket', tier: 'Champion', image: swagUrl('The Arcade Weather-Shield Jacket.png') },
+  { name: 'The Arcade TechPack', tier: 'Champion', image: swagUrl('The Arcade TechPack.png') },
+  { name: 'The Arcade PopUp Pro', tier: 'Champion', image: swagUrl('The Arcade PopUp Pro.png') },
+  { name: 'The Arcade Smart GaN Charger', tier: 'Legend', image: swagUrl('The Arcade Smart GaN Charger.png') },
+  { name: 'LumiSnap Magnetic Fill Light', tier: 'Legend', image: swagUrl('The Arcade LumiSnap Magnetic Fill Light.png') },
+  { name: 'Arcade Sticker Packs', tier: 'All Tiers', image: swagUrl('Arcade Sticker Packs.png') },
+  { name: 'Arcade Pen Set', tier: 'All Tiers', image: swagUrl('Arcade Pen Set.png') },
+];
 
 export const SEASONS: Record<SeasonId, SeasonConfig> = {
   '2026': {
@@ -95,8 +114,8 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         softColor: '#CFEAFF',
         stickerText: '50–74 PTS',
         cap: 6000,
-        swagImage: asset('swag/trooper.jpg'),
-        swagItems: ['Arcade Trooper Backpack', 'Travel Bottle', 'The Arcade Magic Mug (heat-reveal)'],
+        swagImage: swagUrl('arcade-trooper.png'),
+        swagItems: ['Arcade Trooper Backpack', 'Travel Bottle', 'The Arcade Magic Mug', 'Arcade Polo T-Shirt'],
         badgeIcon: 'shield',
       },
       {
@@ -109,8 +128,8 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         softColor: '#C9FBE4',
         stickerText: '75–94 PTS',
         cap: 4000,
-        swagImage: asset('swag/ranger.jpg'),
-        swagItems: ['Arcade Backpack', 'Vacuum Tumbler', 'DIY Tech Organizer Kit'],
+        swagImage: swagUrl('arcade-ranger.png'),
+        swagItems: ['The Arcade Backpack', 'Vacuum Tumbler', 'Magic Mug & Polo T-Shirt'],
         badgeIcon: 'rocket',
       },
       {
@@ -123,8 +142,8 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         softColor: '#E8E1FF',
         stickerText: '95–119 PTS',
         cap: 3000,
-        swagImage: asset('swag/champion.jpg'),
-        swagItems: ['Weather-Shield Jacket', 'Arcade TechPack', 'PopUp Pro Accessories'],
+        swagImage: swagUrl('arcade-champion.png'),
+        swagItems: ['Weather-Shield Jacket', 'The Arcade TechPack', 'The Arcade PopUp Pro'],
         badgeIcon: 'crown',
       },
       {
@@ -137,8 +156,8 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         softColor: '#FFF1B3',
         stickerText: '120+ PTS',
         cap: 2500,
-        swagImage: asset('swag/legend.jpg'),
-        swagItems: ['Legend Hardshell Backpack (180° + USB)', 'Smart GaN Fast Charger', 'Magnetic Fill Light'],
+        swagImage: swagUrl('arcade-legend.png'),
+        swagItems: ['Legend Backpack', 'Smart GaN Charger', 'LumiSnap Magnetic Fill Light'],
         badgeIcon: 'trophy',
       },
     ],
@@ -171,7 +190,7 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         color: '#7AC4FF',
         softColor: '#CFEAFF',
         stickerText: '45–64 PTS',
-        swagImage: asset('swag/trooper.jpg'),
+        swagImage: swagUrl('arcade-season-1-2025-swags.jpg'),
         swagItems: ['The Arcade Magic Mug', 'Travel Bottle', 'Trooper Gear'],
         badgeIcon: 'shield',
       },
@@ -184,7 +203,7 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         color: '#6EE7B7',
         softColor: '#C9FBE4',
         stickerText: '65–74 PTS',
-        swagImage: asset('swag/ranger.jpg'),
+        swagImage: swagUrl('arcade-season-2-2025-swags.jpg'),
         swagItems: ['Arcade Backpack', 'Vacuum Tumbler', 'DIY Tech Kit'],
         badgeIcon: 'rocket',
       },
@@ -197,7 +216,7 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         color: '#C4B5FD',
         softColor: '#E8E1FF',
         stickerText: '75–94 PTS',
-        swagImage: asset('swag/champion.jpg'),
+        swagImage: swagUrl('arcade-champion.png'),
         swagItems: ['Weather-Shield Jacket', 'TechPack Organizer'],
         badgeIcon: 'crown',
       },
@@ -210,8 +229,8 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
         color: '#FFE066',
         softColor: '#FFF1B3',
         stickerText: '95+ PTS',
-        swagImage: asset('swag/legend.jpg'),
-        swagItems: ['Legend Hardshell Backpack', 'Smart Tech Gear'],
+        swagImage: swagUrl('arcade-legend.png'),
+        swagItems: ['Legend Backpack', 'Smart Tech Gear'],
         badgeIcon: 'trophy',
       },
     ],

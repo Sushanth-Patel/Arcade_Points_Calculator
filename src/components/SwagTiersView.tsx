@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Waves, Sparkles, Lock, ArrowDown, ExternalLink, Radio } from 'lucide-react';
-import { SEASONS, type SeasonId } from '../data/arcadeData';
+import { OFFICIAL_SWAG_ITEMS, SEASONS, type SeasonId } from '../data/arcadeData';
 import type { ScoreBreakdown } from '../utils/calculator';
 import type { OfficialAnnouncement } from '../utils/officialUpdates';
 import { SwagIllustration } from './GeometricFigures';
@@ -89,19 +89,20 @@ export const SwagTiersView: React.FC<SwagTiersViewProps> = ({
                   )}
                 </div>
 
-                {/* Official-inspired bespoke studio swag preview */}
-                <div className="bg-white rounded-2xl border-2 border-[#1E1B18] overflow-hidden mb-3 shadow-[2px_2px_0px_#1E1B18]">
+                {/* Official Google Skills Arcade swag preview via jsDelivr */}
+                <div
+                  className="rounded-2xl border-2 border-[#1E1B18] overflow-hidden mb-3 shadow-[2px_2px_0px_#1E1B18] p-2 flex items-center justify-center"
+                  style={{ backgroundColor: tier.softColor }}
+                >
                   {tier.swagImage ? (
                     <img
                       src={tier.swagImage}
                       alt={`${tier.name} swag items: ${tier.swagItems.join(', ')}`}
                       loading="lazy"
-                      className="w-full aspect-[4/3] object-cover block"
+                      className="w-full aspect-[4/3] object-contain block"
                     />
                   ) : (
-                    <div className="p-2 flex items-center justify-center">
-                      <SwagIllustration tier={tier.id} className="w-full h-28" />
-                    </div>
+                    <SwagIllustration tier={tier.id} className="w-full h-28" />
                   )}
                 </div>
 
@@ -220,6 +221,43 @@ export const SwagTiersView: React.FC<SwagTiersViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Individual Official Swag Item Catalog (via jsDelivr) */}
+      <section className="nb-card p-5 sm:p-6 bg-white">
+        <div className="mb-4">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
+            Official Swag Items Gallery
+          </h2>
+          <p className="text-xs font-medium text-[#70685E]">
+            Individual items hosted on jsDelivr CDN
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          {OFFICIAL_SWAG_ITEMS.map((item) => (
+            <div
+              key={item.name}
+              className="rounded-2xl border-2 border-[#1E1B18] bg-[#FFFDF7] overflow-hidden shadow-[2.5px_2.5px_0px_#1E1B18] flex flex-col justify-between"
+            >
+              <div className="bg-[#FFF6E0] p-3 flex items-center justify-center border-b-2 border-[#1E1B18]">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  className="w-full h-28 object-contain block"
+                />
+              </div>
+              <div className="p-2.5 text-center">
+                <div className="font-display text-xs font-extrabold text-[#1E1B18] leading-snug">
+                  {item.name}
+                </div>
+                <div className="text-[10px] font-bold text-[#70685E] mt-0.5">
+                  {item.tier}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Auto-Synced Official Swag Drops from Google Developer Forums */}
       {swagDrops.length > 0 && (

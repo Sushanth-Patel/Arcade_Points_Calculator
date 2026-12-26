@@ -459,12 +459,15 @@ export const ProfileViewCard: React.FC<ProfileViewCardProps> = ({
                   className="w-full rounded-2xl border-2 border-[#1E1B18] overflow-hidden text-center cursor-pointer transition-transform hover:-translate-y-0.5 bg-[#FFFDF7]"
                 >
                   {tier.swagImage && (
-                    <div className="relative bg-white">
+                    <div
+                      className="relative p-2.5 flex items-center justify-center"
+                      style={{ backgroundColor: tier.softColor }}
+                    >
                       <img
                         src={tier.swagImage}
                         alt={tier.name}
                         loading="lazy"
-                        className={`w-full h-28 object-cover block ${unlocked ? '' : 'opacity-85'}`}
+                        className={`w-full h-28 object-contain block ${unlocked ? '' : 'opacity-90'}`}
                       />
                       {unlocked && (
                         <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#6EE7B7] border border-[#1E1B18] text-[10px] font-extrabold">
