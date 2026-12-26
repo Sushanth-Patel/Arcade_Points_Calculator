@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-26T11:50:56.745Z",
+  "lastSyncedAt": "2026-12-26T17:34:15.119Z",
   "latestPostDate": "2026-12-21T15:17:13.988Z",
   "sourceLabel": "Official Google Developer Forums (discuss.google.dev)",
   "sourceUrl": "https://discuss.google.dev/c/172",
@@ -21,7 +21,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/5/3/b/53b3ca39319b486970a0d811c064d8835437843f.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 7011
+      "views": 7357
     },
     {
       "id": 424245,
@@ -34,25 +34,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/c/c/0/cc0fa046159ef06b9dcf0f0484146b258f506b92.png",
       "author": "aparisal",
       "pinned": true,
-      "views": 668
-    },
-    {
-      "id": 422341,
-      "title": "The Arcade Build-a-thon Giveaway",
-      "excerpt": "The Google Skills Arcade 2026 season is almost over. If you’re staring at your profile right now, counting every single point and wondering if you’ll actually qualify for swags in time, take a breath. We want you guys to finish this season …",
-      "url": "https://discuss.google.dev/t/the-arcade-build-a-thon-giveaway/422341",
-      "createdAt": "2026-12-11T16:24:59.001Z",
-      "category": "Build-a-thon & AI",
-      "tierTags": [
-        "Trooper",
-        "Ranger",
-        "Champion",
-        "Legend"
-      ],
-      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/5/5/b/55b57f59dc1afdb081de1b3f2e9dc1ed0e8080a3_2_1024x576.gif",
-      "author": "Yugali Mohite",
-      "pinned": false,
-      "views": 15881
+      "views": 711
     },
     {
       "id": 422340,
@@ -65,7 +47,7 @@
       "imageUrl": null,
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 1250
+      "views": 1259
     },
     {
       "id": 421866,
@@ -80,7 +62,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/7/f/e7f092b1233f9f9c05ab08ef9dbda97778cfc413.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 7605
+      "views": 7640
     },
     {
       "id": 417386,
@@ -96,7 +78,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/6/7/d/67d9da482a5ba8269df4d7c490a3ac65241ff7cf.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6211
+      "views": 6234
     },
     {
       "id": 416349,
@@ -114,7 +96,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/0/a003d08addca650cc39c75d492428ebe5090c4f6.png",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 2480
+      "views": 2493
     },
     {
       "id": 415111,
@@ -127,7 +109,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/a/a0afe7331c56f047649c83b2ef7208bc77d92b90.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 1334
+      "views": 1340
     },
     {
       "id": 413540,
@@ -143,7 +125,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/3/b/9/3b9a15d8be3062b9f8a248a07ff4c76cd2bce713.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 8170
+      "views": 8200
     },
     {
       "id": 411969,
@@ -159,7 +141,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/4/6/b/46bc2a799b8ad6f88d9a85dc67bc6719442e8f33.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 8488
+      "views": 8504
     },
     {
       "id": 410531,
@@ -175,7 +157,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/9/1/e9120cb45a31b91d976db2cdc4cadb946ea675a0.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6953
+      "views": 6964
     },
     {
       "id": 407455,
@@ -191,7 +173,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/2/2/b/22b7a2ac687639f64d04814af4c83e172cfb2559.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6309
+      "views": 6334
     },
     {
       "id": 405316,
@@ -207,7 +189,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/8/b/1/8b1605e269e35c0d327d7fdcb73b1ac6ff5f7a78.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6712
+      "views": 6722
     },
     {
       "id": 403522,
@@ -223,7 +205,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/b/9/a/b9a415d139fc73264ef112d2daeedb1fddd718ce.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 11638
+      "views": 11655
     },
     {
       "id": 402709,
@@ -241,7 +223,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/e/a/0/ea0c724a9754df5a4c55bb67d0ef9982261c1b4f_2_1024x558.jpeg",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 4403
+      "views": 4445
     },
     {
       "id": 402706,
@@ -254,7 +236,22 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/optimized/4X/e/c/7/ec7467e55032721f5d2f9cc60c3035b41623df59_2_1024x576.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 3312
+      "views": 3313
+    },
+    {
+      "id": 399232,
+      "title": "Swag Drop: The Arcade Backpack",
+      "excerpt": "We’ve all had that moment: you step outside after a productive day of building, feel those first surprise raindrops, and instantly glance down at your backpack thinking, “Please tell me that fabric is thicker than it looks.” When your lapto…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-backpack/399232",
+      "createdAt": "2026-09-24T03:03:55.807Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/c/4/8/c48e27878cf37a9368b63e7f8ba5e28eae209f30.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 14835
     }
   ],
   "swagDrops": [
@@ -274,7 +271,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/5/3/b/53b3ca39319b486970a0d811c064d8835437843f.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 7011
+      "views": 7357
     },
     {
       "id": 421866,
@@ -289,7 +286,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/7/f/e7f092b1233f9f9c05ab08ef9dbda97778cfc413.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 7605
+      "views": 7640
     },
     {
       "id": 417386,
@@ -305,7 +302,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/6/7/d/67d9da482a5ba8269df4d7c490a3ac65241ff7cf.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6211
+      "views": 6234
     },
     {
       "id": 413540,
@@ -321,7 +318,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/3/b/9/3b9a15d8be3062b9f8a248a07ff4c76cd2bce713.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 8170
+      "views": 8200
     },
     {
       "id": 411969,
@@ -337,7 +334,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/4/6/b/46bc2a799b8ad6f88d9a85dc67bc6719442e8f33.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 8488
+      "views": 8504
     },
     {
       "id": 410531,
@@ -353,7 +350,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/e/9/1/e9120cb45a31b91d976db2cdc4cadb946ea675a0.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6953
+      "views": 6964
     },
     {
       "id": 407455,
@@ -369,7 +366,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/2/2/b/22b7a2ac687639f64d04814af4c83e172cfb2559.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6309
+      "views": 6334
     },
     {
       "id": 405316,
@@ -385,7 +382,7 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/8/b/1/8b1605e269e35c0d327d7fdcb73b1ac6ff5f7a78.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 6712
+      "views": 6722
     },
     {
       "id": 403522,
@@ -401,7 +398,22 @@
       "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/b/9/a/b9a415d139fc73264ef112d2daeedb1fddd718ce.gif",
       "author": "Yugali Mohite",
       "pinned": false,
-      "views": 11638
+      "views": 11655
+    },
+    {
+      "id": 399232,
+      "title": "Swag Drop: The Arcade Backpack",
+      "excerpt": "We’ve all had that moment: you step outside after a productive day of building, feel those first surprise raindrops, and instantly glance down at your backpack thinking, “Please tell me that fabric is thicker than it looks.” When your lapto…",
+      "url": "https://discuss.google.dev/t/swag-drop-the-arcade-backpack/399232",
+      "createdAt": "2026-09-24T03:03:55.807Z",
+      "category": "Swag Drop",
+      "tierTags": [
+        "Ranger"
+      ],
+      "imageUrl": "https://d2yds90mtvelsl.cloudfront.net/original/4X/c/4/8/c48e27878cf37a9368b63e7f8ba5e28eae209f30.gif",
+      "author": "Yugali Mohite",
+      "pinned": false,
+      "views": 14835
     }
   ],
   "siteChecks": [
